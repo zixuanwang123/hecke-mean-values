@@ -1,0 +1,1197 @@
+\documentclass{ctexart}
+\usepackage{amsfonts}
+\usepackage{yhmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsthm,amsmath,amssymb}
+\usepackage{appendix}
+\usepackage{imakeidx}
+\usepackage{physics}
+\usepackage{tikz-cd}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{fullpage}
+\usepackage[hidelinks,unicode]{hyperref}
+\bibliographystyle{amsplain}
+\usepackage{mathrsfs}
+\title{虚二次域上的 Hecke $L$-函数在 $s = 1$ 处的均值}
+\author{王子宣}
+\date{\today}
+
+\allowdisplaybreaks[4]
+
+\begin{document}
+
+\newtheorem{definition}{定义}[section]
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}{引理}[section]
+\newtheorem{example}{例}[section]
+\newtheorem{corollary}{推论}[section]
+
+\maketitle
+
+\begin{abstract}
+    本文使用初等方法和几何数论方法, 得到了虚二次域上 Hecke $L$-函数在 $s = 1$ 处的几类均值公式, 它们是张文鹏对于 Dirichlet $L$-函数的对应均值公式在虚二次域上的类比.
+\end{abstract}
+
+\newcommand\keywords[1]{\textbf{关键词}: #1}
+\keywords{Hecke $L$-函数, 均值公式, 渐近公式, 格点计数.}
+
+\section{引言}
+
+[文献综述部分待写]
+
+在本文中, $K$ 是一个固定的虚二次域, 其整数环记为 $\mathcal{O}_K$, 判别式为 $D_K$, 理想类群为 $\mathrm{Cl}(K)$, 类数为 $h_K = |\mathrm{Cl}(K)|$, 单位群的阶为 $w_K$, Dedekind zeta 函数在 $s = 1$ 处的留数记为
+\[
+    \lambda_K = \operatorname*{Res}_{s=1} \zeta_K(s) = \frac{2\pi h_K}{w_K\sqrt{|D_K|}}.
+\]
+对非零整理想 $\mathfrak{q}$, 记 $Q = N\mathfrak{q}$ 为理想范数, $\mathrm{Cl}_{\mathfrak{q}}$ 为射线类群, $h_{\mathfrak{q}} = |\mathrm{Cl}_{\mathfrak{q}}|$ 为射线类数, $\mu_K$ 为 $K$ 上的 Möbius 函数, 并设
+\[
+    \varphi_K(\mathfrak{q}) = |(\mathcal{O}_K/\mathfrak{q})^\times|
+    = Q \prod_{\mathfrak{p}\mid\mathfrak{q}} \left(1 - \frac{1}{N\mathfrak{p}}\right)
+\]
+为 $K$ 上的 Euler 函数. 对于 $\chi \in \widehat{\mathrm{Cl}_{\mathfrak{q}}}$, 其 Hecke $L$-函数定义为
+\[
+    L_K(s, \chi) = \sum_{(\mathfrak{a}, \mathfrak{q})=1} \frac{\chi(\mathfrak{a})}{(N\mathfrak{a})^s}, \qquad \operatorname{Re} s > 1,
+\]
+其中 $\chi(\mathfrak{a}) := \chi([\mathfrak{a}])$, 当 $(\mathfrak{a},\mathfrak{q}) \neq 1$ 时约定 $\chi(\mathfrak{a}) = 0$. 我们使用 $\chi_0$ 表示 $\widehat{\mathrm{Cl}_{\mathfrak{q}}}$ 中的主特征. 对于非主特征 $\chi \neq \chi_0$, 级数 $L_K(s, \chi)$ 按理想范数排序在 $s = 1$ 处条件收敛. 若 $\mathfrak{d} \mid \mathfrak{q}$, $\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}}$, 则 $\psi\chi_{0}$ 表示由 $\psi$ 诱导的模 $\mathfrak{q}$ 特征, 模 $\mathfrak{d}$ 的主特征记为 $\chi_{0,\mathfrak{d}}$. 特征 $\chi$ 的导子记为 $\mathfrak{f}_\chi$. 当 $\mathfrak{f}_\chi = \mathfrak{q}$ 时称其为模 $\mathfrak{q}$ 的原特征, 并以 $\sum_{\chi \bmod \mathfrak{q}}^{\ast}$ 表示对这些特征求和.
+
+对实数 $z > 0$, 定义数域 $K$ 上的除数函数 $d_{z,K}$, 其在素理想幂次 $\mathfrak{p}^j$ ($j \ge 1$) 与单位理想处取值为
+\[
+    d_{z,K}(\mathfrak{p}^j) = \frac{z(z+1)\cdots(z+j-1)}{j!}, \qquad
+    d_{z,K}(\mathcal{O}_K) = 1,
+\]
+并按乘性延拓至 $\mathcal{O}_K$ 的全体非零整理想. 当 $z = 0$ 时, 约定
+\[
+    d_{0,K}(\mathfrak{a}) = \begin{cases}
+        1, & \mathfrak{a} = \mathcal{O}_K,\\
+        0, & \mathfrak{a} \neq \mathcal{O}_K.
+    \end{cases}
+\]
+当 $z = k$ 为正整数时, $d_{k,K}(\mathfrak{a})$ 即为 $K$ 上的 $k$ 重除数函数, 即
+\[
+    d_{k,K}(\mathfrak{a}) = \sum_{\substack{\mathfrak{a}_1, \dots, \mathfrak{a}_k \subseteq \mathcal{O}_K \\ \mathfrak{a}_1 \cdots \mathfrak{a}_k = \mathfrak{a}}} 1 = \prod_{\mathfrak{p}\mid\mathfrak{a}} \binom{v_{\mathfrak{p}}(\mathfrak{a}) + k - 1}{k - 1}.
+\]
+记
+\begin{equation}\label{eq:D}
+    D_{z,K}(\mathfrak{q}) = \sum_{(\mathfrak{a}, \mathfrak{q})=1} \frac{d_{z,K}(\mathfrak{a})^2}{(N\mathfrak{a})^2} = \prod_{\mathfrak{p}\nmid\mathfrak{q}} \left(\sum_{j=0}^\infty \frac{d_{z,K}(\mathfrak{p}^j)^2}{(N\mathfrak{p})^{2j}}\right),
+\end{equation}
+对整数 $u, v \ge 0$, 进一步记
+\[
+    D_{u,v,K}(\mathfrak{q}) = \sum_{(\mathfrak{a}, \mathfrak{q}) = 1}\frac{d_{u,K}(\mathfrak{a})d_{v,K}(\mathfrak{a})}{(N\mathfrak{a})^2} = \prod_{\mathfrak{p} \nmid \mathfrak{q}}\left(\sum_{j = 0}^\infty\frac{d_{u,K}(\mathfrak{p}^j)d_{v,K}(\mathfrak{p}^j)}{(N\mathfrak{p})^{2j}}\right).
+\]
+当 $u = v = k$ 时有 $D_{k,k,K}(\mathfrak{q}) = D_{k,K}(\mathfrak{q})$, 当 $v = 0$ 时有 $D_{u,0,K}(\mathfrak{q}) = 1$.
+
+本文证明了以下几类均值公式.
+
+\begin{theorem}\label{thm:second}
+    对 $Q = N\mathfrak{q} \ge 2$, 有
+    \[
+        \sum_{\substack{\chi \in \widehat{\mathrm{Cl}_{\mathfrak{q}}} \\ \chi \neq \chi_0}} |L_K(1, \chi)|^2
+        = h_{\mathfrak{q}} \zeta_K(2) \prod_{\mathfrak{p} \mid \mathfrak{q}} \left(1 - \frac{1}{(N\mathfrak{p})^2}\right)
+        - \frac{\lambda_K^2 \varphi_K(\mathfrak{q})^2}{Q^2} \left(\log Q + \sum_{\mathfrak{p} \mid \mathfrak{q}} \frac{\log N\mathfrak{p}}{N\mathfrak{p} - 1}\right)^2
+        + O_K(\log Q).
+    \]
+\end{theorem}
+
+\begin{theorem}\label{thm:mixed}
+    设 $u, v \ge 0$ 为整数且 $m = \max\{u, v\} \ge 1$, 对 $Q = N\mathfrak{q} \ge 3$, 整理想 $\mathfrak{d} \mid \mathfrak{q}$ 和实数 $\varepsilon > 0$, 有
+    \[
+        \sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}} L_K(1, \psi\chi_0)^u \overline{L_K(1, \psi\chi_0)}^v = h_{\mathfrak{d}}D_{u,v,K}(\mathfrak{q}) + O_{K,m,\varepsilon}\left(\exp\left((2\log m + \varepsilon)\frac{\log Q}{\log\log Q}\right)\right).
+    \]
+\end{theorem}
+
+\begin{corollary}\label{cor:special-cases}
+    记 $J_K(\mathfrak{q}) = \sum_{\mathfrak{d}\mid\mathfrak{q}}\mu_K(\mathfrak{q}/\mathfrak{d})h_{\mathfrak{d}}$, 对 $Q = N\mathfrak{q} \ge 3$, 实数 $\varepsilon > 0$ 和正整数 $k$, 有
+    \begin{enumerate}
+        \item $\displaystyle \sum_{\substack{\chi \in \widehat{\mathrm{Cl}_{\mathfrak{q}}} \\ \chi \neq \chi_0}} |L_K(1, \chi)|^{2k} = h_{\mathfrak{q}}D_{k,K}(\mathfrak{q}) + O_{K,k,\varepsilon}\left(\exp\left((2\log k + \varepsilon)\frac{\log Q}{\log\log Q}\right)\right)$,
+
+        \item $\displaystyle \sum_{\substack{\chi \in \widehat{\mathrm{Cl}_{\mathfrak{q}}} \\ \chi \neq \chi_0}} L_K(1, \chi)^{k} = h_{\mathfrak{q}} + O_{K,k,\varepsilon}\left(\exp\left((2\log k + \varepsilon)\frac{\log Q}{\log\log Q}\right)\right)$,
+
+        \item $\displaystyle \sideset{}{^{\ast}}\sum_{\chi \bmod \mathfrak{q}} |L_K(1, \chi)|^{2k} = J_K(\mathfrak{q})D_{k,K}(\mathfrak{q}) + O_{K,k,\varepsilon}\left(\exp\left((2\log k + \log 2 + \varepsilon)\frac{\log Q}{\log\log Q}\right)\right)$,
+
+        \item $\displaystyle \sideset{}{^{\ast}}\sum_{\chi \bmod \mathfrak{q}} L_K(1, \chi)^{k} = J_K(\mathfrak{q}) + O_{K,k,\varepsilon}\left(\exp\left((2\log k + \log 2 + \varepsilon)\frac{\log Q}{\log\log Q}\right)\right)$.
+    \end{enumerate}
+\end{corollary}
+
+\begin{theorem}\label{thm:real}
+    对任意实数 $\alpha > 0$, 有
+    \[
+        \frac{1}{h_{\mathfrak{q}}} \sum_{\chi \neq \chi_0} |L_K(1, \chi)|^\alpha
+        = D_{\alpha/2,K}(\mathfrak{q}) + o(1), \qquad Q \to \infty.
+    \]
+\end{theorem}
+
+
+\section{若干引理}
+
+本节我们给出证明主要定理所需的若干引理.
+
+\begin{lemma}\label{lem:1}
+    设 $\mathfrak{m}$ 是虚二次域 $K$ 中的非零整理想, 定义
+    \[
+        w_{\mathfrak{m}} := \#\{u \in \mathcal{O}_K^\times : u \equiv 1 \pmod{\mathfrak{m}}\},
+    \]
+    则对任意实数 $\varepsilon > 0$ 有
+    \[
+        (N\mathfrak{m})^{1-\varepsilon} \ll_{K,\varepsilon} h_{\mathfrak{m}} = h_K \varphi_K(\mathfrak{m}) \frac{w_{\mathfrak{m}}}{w_K} \ll_K N\mathfrak{m}.
+    \]
+\end{lemma}
+\begin{proof}
+    由 \cite[Chapter V, Theorem 1.7]{MilneCFT} 知 $h_{\mathfrak{m}} = h_K \varphi_K(\mathfrak{m}) w_{\mathfrak{m}} / w_K$, 再结合 $w_{\mathfrak{m}} \le w_K$ 与 $\varphi_K(\mathfrak{m}) = |(\mathcal{O}_K/\mathfrak{m})^\times| \le |\mathcal{O}_K/\mathfrak{m}| = N\mathfrak{m}$ 即得上界不等式.
+
+    对于下界, 由 $w_{\mathfrak{m}} \ge 1$ 得 $h_{\mathfrak{m}} \ge h_K \varphi_K(\mathfrak{m})/w_K$. 对任意实数 $\varepsilon > 0$, 都存在正整数 $C_\varepsilon$ 使得当 $N\mathfrak{p} \ge C_\varepsilon$ 时 $1 - (N\mathfrak{p})^{-1} \ge (N\mathfrak{p})^{-\varepsilon}$, 而范数小于 $C_\varepsilon$ 的素理想个数只有有限多个, 故
+    \[
+        \varphi_K(\mathfrak{m}) = N\mathfrak{m} \prod_{\mathfrak{p} \mid \mathfrak{m}}\left(1 - \frac{1}{N\mathfrak{p}}\right) \ge N\mathfrak{m} \prod_{\substack{\mathfrak{p} \mid \mathfrak{m} \\ N\mathfrak{p} < C_\varepsilon}}\left(1 - \frac{1}{N\mathfrak{p}}\right) \prod_{\substack{\mathfrak{p} \mid \mathfrak{m} \\ N\mathfrak{p} \ge C_\varepsilon}}(N\mathfrak{p})^{-\varepsilon} \gg_{K,\varepsilon} (N\mathfrak{m})^{1-\varepsilon},
+    \]
+    即有 $h_\mathfrak{m} \gg_{K,\varepsilon} (N\mathfrak{m})^{1-\varepsilon}$.
+\end{proof}
+
+\begin{lemma}
+    设 $\mathfrak{m}$ 是虚二次域 $K$ 中的非零整理想, 对射线类 $C \in \mathrm{Cl}_{\mathfrak{m}}$, 记
+    \[
+        M_{\mathfrak{m},C}(x) := \#\{\mathfrak{a}\subseteq \mathcal{O}_K : (\mathfrak{a}, \mathfrak{m}) = 1,\, \mathfrak{a} \in C,\, N\mathfrak{a} \le x\},
+    \]
+    则对 $x \ge 1$ 一致地有
+    \begin{equation}\label{eq:ray-count}
+        M_{\mathfrak{m},C}(x) = \frac{\lambda_K \varphi_K(\mathfrak{m})}{h_{\mathfrak{m}} N\mathfrak{m}} x + E_{\mathfrak{m},C}(x),
+        \qquad E_{\mathfrak{m},C}(x) \ll_K \sqrt{\frac{x}{N\mathfrak{m}}} + 1.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    取射线类 $C$ 中整理想 $\mathfrak{b}$ 为其代表元, 则任意整理想 $\mathfrak{a} \in C$ 都可以表示为
+    \[
+        \mathfrak{a} = (\alpha)\mathfrak{b}, \qquad \alpha \in K^\times,\quad \alpha \equiv 1 \pmod{\mathfrak{m}}
+    \]
+    的形式. 由 $\mathfrak{a}$ 是整理想知 $\alpha \in \mathfrak{b}^{-1}$, 而 $1 \in \mathfrak{b}^{-1}$, 所以 $\alpha - 1 \in \mathfrak{b}^{-1}$, 另一方面, 由 $\alpha \equiv 1 \pmod{\mathfrak{m}}$, 结合 $(\mathfrak{b}, \mathfrak{m}) = 1$ 得 $\alpha - 1 \in \mathfrak{m}\mathfrak{b}^{-1}$, 故 $\alpha \in 1 + \mathfrak{m}\mathfrak{b}^{-1}$. 现假设非零元 $\alpha_1, \alpha_2 \in 1 + \mathfrak{m}\mathfrak{b}^{-1}$ 使得 $\mathfrak{a} = (\alpha_1)\mathfrak{b} = (\alpha_2)\mathfrak{b}$, 则必有 $\alpha_1/\alpha_2 \in \mathcal{O}_K^\times$ 且 $\alpha_1/\alpha_2 \equiv 1 \pmod{\mathfrak{m}}$, 因此这样的表法恰有 $w_{\mathfrak{m}}$ 种. 又因 $N\mathfrak{a} = N(\alpha)N\mathfrak{b} = |\alpha|^2 N\mathfrak{b}$, 故
+    \[
+        M_{\mathfrak{m},C}(x) = \frac{1}{w_{\mathfrak{m}}} \#\left\{\alpha \in 1 + \mathfrak{m}\mathfrak{b}^{-1} : 0 < |\alpha| \le \sqrt{\frac{x}{N\mathfrak{b}}}\right\}.
+    \]
+
+    记平面格 $\Lambda = \mathfrak{m}\mathfrak{b}^{-1}$, 其协体积为
+    \[
+        \frac{N\mathfrak{m}\sqrt{|D_K|}}{2N\mathfrak{b}},
+    \]
+    要计算 $M_{\mathfrak{m},C}(x)$ 就是要计算格 $\Lambda$ 平移一个单位长度后落在半径为 $\sqrt{x/N\mathfrak{b}}$ 的圆内的非零格点个数. 现设 $\Lambda$ 在类群 $\mathrm{Cl}(K)$ 中所属的理想类为 $A$, 任取分式理想 $\mathfrak{c} \in A$, 则存在 $\beta \in K^\times$ 使得 $\Lambda = (\beta)\mathfrak{c}$, 故
+    \[
+        \frac{\Lambda}{\sqrt{N\Lambda}} = \frac{\beta}{|\beta|} \frac{\mathfrak{c}}{\sqrt{N\mathfrak{c}}},
+    \]
+    即格 $\Lambda/\sqrt{N\Lambda}$ 是格 $\mathfrak{c}/\sqrt{N\mathfrak{c}}$ 的一个旋转, 因此它们具有相同的最短非零向量长度, 设其为 $v(A)$, 这是关于理想类的不变量, 而又由于类数有限, 最小值
+    \[
+        m = \min_{A \in \mathrm{Cl}(K)} v(A)
+    \]
+    存在且为正.
+
+    设格 $\Lambda$ 中最短的非零向量长度为 $\lambda$, 则圆内格点数有渐近公式
+    \[
+        \#\left((1 + \Lambda) \cap \left\{\alpha \in \mathbb{C} : 0 < |\alpha| \le \sqrt{\frac{x}{N\mathfrak{b}}}\right\}\right) = \frac{2\pi x}{N\mathfrak{m}\sqrt{|D_K|}} + O_K\left(\frac{\sqrt{x/N\mathfrak{b}}}{\lambda} + 1\right),
+    \]
+    代入 $2\pi/\sqrt{|D_K|} = \lambda_K w_K / h_K$, $h_{\mathfrak{m}} = h_K\varphi_K(\mathfrak{m})w_{\mathfrak{m}}/w_K$, $\lambda = v(A)\sqrt{N\Lambda} \ge m\sqrt{N\Lambda}$ 和 $N\Lambda = N\mathfrak{m}/N\mathfrak{b}$ 得
+    \[
+        M_{\mathfrak{m},C}(x) = \frac{\lambda_K \varphi_K(\mathfrak{m})}{h_{\mathfrak{m}} N\mathfrak{m}} x + O_K\left(\sqrt{\frac{x}{N\mathfrak{m}}} + 1\right),
+    \]
+    引理得证.
+\end{proof}
+
+\begin{lemma}\label{lem:ray-uniqueness}
+    设 $\mathfrak{m}$ 是虚二次域 $K$ 中的非零整理想, 则存在只依赖于 $K$ 的常数 $B_K \ge 1$, 使得对每个非零整理想 $\mathfrak{b}$, 均存在 $0 \neq x \in \mathfrak{b}$ 满足
+    \[
+        |x|^2 \le B_K N\mathfrak{b}.
+    \]
+    取
+    \[
+        X_{\mathfrak{m}} = \frac{N\mathfrak{m}}{8B_K},
+    \]
+    则每个射线类 $C \in \mathrm{Cl}_{\mathfrak{m}}$ 中至多有一个范数不超过 $X_{\mathfrak{m}}$ 的整理想.
+\end{lemma}
+\begin{proof}
+    取 $B_K = \sqrt{|D_K|} \ge 1$. 因为 $\mathfrak{b}$ 在 $\mathbb{C}$ 中的协体积为 $N\mathfrak{b}\sqrt{|D_K|}/2$, 以原点为圆心, $\sqrt{B_K N\mathfrak{b}}$ 为半径的圆盘面积为 $\pi N\mathfrak{b}\sqrt{|D_K|} > 4 \cdot (N\mathfrak{b}\sqrt{|D_K|}/2)$, 由二维 Minkowski 凸体定理知, 在该圆盘内存在非零格点 $x \in \mathfrak{b}$ 满足 $|x|^2 \le B_K N\mathfrak{b}$.
+
+    现设不同的整理想 $\mathfrak{a}, \mathfrak{b}$ 属于同一射线类 $C$, 且 $N\mathfrak{a}, N\mathfrak{b} \le X_{\mathfrak{m}}$, 于是
+    \[
+        \mathfrak{a} = (\alpha)\mathfrak{b}, \qquad \alpha \equiv 1 \pmod{\mathfrak{m}}.
+    \]
+    取 $0 \neq x \in \mathfrak{b}$ 满足 $|x|^2 \le B_K N\mathfrak{b}$, 并令 $z = (\alpha - 1)x$. 由 $\mathfrak{a} = (\alpha)\mathfrak{b}$ 为整理想知 $\alpha \in \mathfrak{b}^{-1}$, 从而 $\alpha - 1 \in \mathfrak{b}^{-1}$, 再结合 $\alpha \equiv 1 \pmod{\mathfrak{m}}$ 与 $(\mathfrak{b}, \mathfrak{m}) = 1$, 可得 $\alpha - 1 \in \mathfrak{m}\mathfrak{b}^{-1}$. 因 $x \in \mathfrak{b}$, 故
+    \[
+        z = (\alpha - 1)x \in \mathfrak{m}\mathfrak{b}^{-1}\mathfrak{b} = \mathfrak{m}.
+    \]
+
+    由于 $\mathfrak{a} \neq \mathfrak{b}$, 所以 $\alpha \neq 1$, 故 $z \neq 0$, 于是
+    \[
+        N\mathfrak{m} \le |N_{K/\mathbb{Q}}(z)| = |z|^2.
+    \]
+    另一方面, 由 $|\alpha|^2 = N\mathfrak{a}/N\mathfrak{b}$ 知
+    \begin{align*}
+        |z|^2 &= |\alpha - 1|^2 |x|^2 \\
+        &\le B_K N\mathfrak{b}(|\alpha| + 1)^2 \\
+        &= B_K\left(\sqrt{N\mathfrak{a}} + \sqrt{N\mathfrak{b}}\right)^2 \\
+        &\le 4B_K X_{\mathfrak{m}} = \frac{N\mathfrak{m}}{2},
+    \end{align*}
+    矛盾, 因此射线类 $C$ 中至多有一个范数不超过 $X_{\mathfrak{m}}$ 的整理想.
+\end{proof}
+
+\begin{lemma}
+    存在常数 $\gamma_K$ 使得对一切 $x \ge 1$ 有
+    \begin{equation}\label{eq:ordinary-harmonic}
+        \sum_{N\mathfrak{a} \le x} \frac{1}{N\mathfrak{a}} = \lambda_K \log x + \gamma_K + O_K(x^{-1/2}),
+    \end{equation}
+    \begin{equation}\label{eq:square-tail}
+        \sum_{N\mathfrak{a} > x} \frac{1}{(N\mathfrak{a})^2} \ll_K x^{-1},\qquad \sum_{N\mathfrak{a} > x} \frac{1}{(N\mathfrak{a})^{3/2}} \ll_K x^{-1/2}.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    在~\eqref{eq:ray-count} 中取 $\mathfrak{m} = \mathcal{O}_K$, 再对所有理想类求和, 由类数有限得
+    \[
+        \#\{\mathfrak{a} : N\mathfrak{a} \le x\} = \sum_{C \in \mathrm{Cl}(K)} \frac{\lambda_K}{h_K} x + O_K(\sqrt{x}) = \lambda_K x + O_K(\sqrt{x}),
+    \]
+    再应用 Abel 求和法即可.
+\end{proof}
+
+\begin{lemma}
+    设 $\mathfrak{m}$ 是虚二次域 $K$ 中的非零整理想, 取 $X_{\mathfrak{m}} = N\mathfrak{m}/(8B_K)$, 则有
+    \begin{equation}\label{eq:coprime-harmonic}
+        H_{\mathfrak{m}}(X_{\mathfrak{m}}) := \sum_{\substack{N\mathfrak{a} \le X_{\mathfrak{m}} \\ (\mathfrak{a}, \mathfrak{m}) = 1}} \frac{1}{N\mathfrak{a}} = \frac{\lambda_K \varphi_K(\mathfrak{m})}{N\mathfrak{m}} \left(\log N\mathfrak{m} + \sum_{\mathfrak{p} \mid \mathfrak{m}} \frac{\log N\mathfrak{p}}{N\mathfrak{p} - 1}\right) + O_K(1).
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    由 Möbius 函数的性质,
+    \[
+        H_{\mathfrak{m}}(X_{\mathfrak{m}}) = \sum_{N\mathfrak{a} \le X_{\mathfrak{m}}} \frac{1}{N\mathfrak{a}} \sum_{\mathfrak{d} \mid (\mathfrak{a}, \mathfrak{m})} \mu_K(\mathfrak{d}) = \sum_{\substack{\mathfrak{d} \mid \mathfrak{m} \\ N\mathfrak{d} \le X_{\mathfrak{m}}}} \frac{\mu_K(\mathfrak{d})}{N\mathfrak{d}} \sum_{N\mathfrak{b} \le X_{\mathfrak{m}}/N\mathfrak{d}} \frac{1}{N\mathfrak{b}}.
+    \]
+    代入 \eqref{eq:ordinary-harmonic} 式得
+    \begin{align*}
+        H_{\mathfrak{m}}(X_{\mathfrak{m}})
+        &= \sum_{\substack{\mathfrak{d} \mid \mathfrak{m} \\ N\mathfrak{d} \le X_{\mathfrak{m}}}} \frac{\mu_K(\mathfrak{d})}{N\mathfrak{d}} \left(\lambda_K \log\frac{X_{\mathfrak{m}}}{N\mathfrak{d}} + \gamma_K\right) + O_K\left(\sum_{\substack{\mathfrak{d} \mid \mathfrak{m} \\ N\mathfrak{d} \le X_{\mathfrak{m}}}} \frac{|\mu_K(\mathfrak{d})|}{\sqrt{X_{\mathfrak{m}} N\mathfrak{d}}}\right) \\
+        &= \sum_{\mathfrak{d} \mid \mathfrak{m}} \frac{\mu_K(\mathfrak{d})}{N\mathfrak{d}} \left(\lambda_K \log\frac{X_{\mathfrak{m}}}{N\mathfrak{d}} + \gamma_K\right) - \sum_{\substack{\mathfrak{d} \mid \mathfrak{m} \\ N\mathfrak{d} > X_{\mathfrak{m}}}} \frac{\mu_K(\mathfrak{d})}{N\mathfrak{d}} \left(\lambda_K \log\frac{X_{\mathfrak{m}}}{N\mathfrak{d}} + \gamma_K\right)\\
+        &\quad + O_K\left(\sum_{\substack{\mathfrak{d} \mid \mathfrak{m} \\ N\mathfrak{d} \le X_{\mathfrak{m}}}} \frac{|\mu_K(\mathfrak{d})|}{\sqrt{X_{\mathfrak{m}} N\mathfrak{d}}}\right).
+    \end{align*}
+    对于上式第二项, 由 $X_{\mathfrak{m}} < N\mathfrak{d} \le N\mathfrak{m} = 8B_K X_{\mathfrak{m}}$ 知 $|\log(X_{\mathfrak{m}}/N\mathfrak{d})| \le \log(8B_K)$ 且 $(N\mathfrak{d})^{-1} < X_{\mathfrak{m}}^{-1/2}(N\mathfrak{d})^{-1/2}$, 故
+    \[
+        \sum_{\substack{\mathfrak{d} \mid \mathfrak{m} \\ N\mathfrak{d} > X_{\mathfrak{m}}}} \frac{\mu_K(\mathfrak{d})}{N\mathfrak{d}} \left(\lambda_K \log\frac{X_{\mathfrak{m}}}{N\mathfrak{d}} + \gamma_K\right) \ll_K X_{\mathfrak{m}}^{-1/2} \sum_{\substack{\mathfrak{d} \mid \mathfrak{m} \\ N\mathfrak{d} > X_{\mathfrak{m}}}} \frac{|\mu_K(\mathfrak{d})|}{\sqrt{N\mathfrak{d}}},
+    \]
+    因此
+    \[
+        H_{\mathfrak{m}}(X_{\mathfrak{m}}) = \sum_{\mathfrak{d} \mid \mathfrak{m}} \frac{\mu_K(\mathfrak{d})}{N\mathfrak{d}} \left(\lambda_K \log\frac{X_{\mathfrak{m}}}{N\mathfrak{d}} + \gamma_K\right) + O_K\left(X_{\mathfrak{m}}^{-1/2} \sum_{\mathfrak{d} \mid \mathfrak{m}} \frac{|\mu_K(\mathfrak{d})|}{\sqrt{N\mathfrak{d}}}\right).
+    \]
+
+    对于误差项, 考虑 Euler 乘积
+    \[
+        \sum_{\mathfrak{d} \mid \mathfrak{m}} \frac{|\mu_K(\mathfrak{d})|}{\sqrt{N\mathfrak{d}}} = \prod_{\mathfrak{p} \mid \mathfrak{m}} \left(1 + \frac{1}{\sqrt{N\mathfrak{p}}}\right),
+    \]
+    当 $N\mathfrak{p} \ge 3$ 时, 有 $1 + (N\mathfrak{p})^{-1/2} < \sqrt{N\mathfrak{p}}$, 而虚二次域 $K$ 中范数小于 $3$ 的素理想至多有 $2$ 个, 这样的素理想都满足 $1 + (N\mathfrak{p})^{-1/2} < \sqrt{2}\sqrt{N\mathfrak{p}}$, 从而有
+    \[
+        \prod_{\mathfrak{p} \mid \mathfrak{m}} \left(1 + \frac{1}{\sqrt{N\mathfrak{p}}}\right) \le 2 \prod_{\mathfrak{p} \mid \mathfrak{m}} \sqrt{N\mathfrak{p}} \le 2\sqrt{N\mathfrak{m}},
+    \]
+    于是误差项化为
+    \[
+        X_{\mathfrak{m}}^{-1/2} \sum_{\mathfrak{d} \mid \mathfrak{m}} \frac{|\mu_K(\mathfrak{d})|}{\sqrt{N\mathfrak{d}}} \le 2\sqrt{\frac{N\mathfrak{m}}{X_{\mathfrak{m}}}} = 2\sqrt{8B_K} \ll_K 1.
+    \]
+
+    对于主项, 由 Euler 乘积及其导数给出
+    \[
+        \sum_{\mathfrak{d} \mid \mathfrak{m}} \frac{\mu_K(\mathfrak{d})}{N\mathfrak{d}} = \prod_{\mathfrak{p} \mid \mathfrak{m}} \left(1 - \frac{1}{N\mathfrak{p}}\right) = \frac{\varphi_K(\mathfrak{m})}{N\mathfrak{m}},\qquad -\sum_{\mathfrak{d} \mid \mathfrak{m}} \frac{\mu_K(\mathfrak{d}) \log N\mathfrak{d}}{N\mathfrak{d}} = \frac{\varphi_K(\mathfrak{m})}{N\mathfrak{m}} \sum_{\mathfrak{p} \mid \mathfrak{m}} \frac{\log N\mathfrak{p}}{N\mathfrak{p} - 1},
+    \]
+    所以主项化为
+    \[
+        \sum_{\mathfrak{d} \mid \mathfrak{m}} \frac{\mu_K(\mathfrak{d})}{N\mathfrak{d}} \left(\lambda_K \log\frac{X_{\mathfrak{m}}}{N\mathfrak{d}} + \gamma_K\right) = \frac{\varphi_K(\mathfrak{m})}{N\mathfrak{m}}\left(\lambda_K \log X_{\mathfrak{m}} + \gamma_K + \lambda_K \sum_{\mathfrak{p} \mid \mathfrak{m}} \frac{\log N\mathfrak{p}}{N\mathfrak{p} - 1}\right).
+    \]
+    结合主项与误差项并代入 $X_{\mathfrak{m}} = N\mathfrak{m}/(8B_K)$ 即得
+    \begin{align*}
+        H_{\mathfrak{m}}(X_{\mathfrak{m}}) &= \frac{\varphi_K(\mathfrak{m})}{N\mathfrak{m}} \left(\lambda_K \log X_{\mathfrak{m}} + \gamma_K + \lambda_K \sum_{\mathfrak{p} \mid \mathfrak{m}} \frac{\log N\mathfrak{p}}{N\mathfrak{p} - 1}\right) + O_K(1)\\
+        &= \frac{\lambda_K \varphi_K(\mathfrak{m})}{N\mathfrak{m}} \left(\log N\mathfrak{m} + \sum_{\mathfrak{p} \mid \mathfrak{m}} \frac{\log N\mathfrak{p}}{N\mathfrak{p} - 1}\right) + O_K(1),
+    \end{align*}
+    其中用到估计 $(\gamma_K - \lambda_K \log(8B_K))\varphi_K(\mathfrak{m})/N\mathfrak{m} = O_K(1)$, 引理得证.
+\end{proof}
+
+对实数 $\sigma \in [1,2]$, $T \ge 1$, 记
+\[
+    P_{\chi,\mathfrak{m}}(\sigma,T) := \sum_{\substack{(\mathfrak{a},\mathfrak{m})=1\\ N\mathfrak{a}\le T}}\frac{\chi(\mathfrak{a})}{(N\mathfrak{a})^\sigma},\qquad
+    R_{\chi,\mathfrak{m}}(\sigma,T) := L_K(\sigma,\chi) - P_{\chi,\mathfrak{m}}(\sigma,T),
+\]
+其中 $\chi \neq \chi_0$, 当 $\sigma = 1$ 时简写为 $P_{\chi,\mathfrak{m}}(T) = P_{\chi,\mathfrak{m}}(1,T)$, $R_{\chi,\mathfrak{m}}(T) = R_{\chi,\mathfrak{m}}(1,T)$. 对 $x \ge 1$, 记
+\[
+    A(x,\chi) := \sum_{\substack{(\mathfrak{a},\mathfrak{m})=1\\ N\mathfrak{a}\le x}}\chi(\mathfrak{a}) = \sum_{C\in\mathrm{Cl}_\mathfrak{m}}\chi(C)E_{\mathfrak{m},C}(x).
+\]
+
+\begin{lemma}\label{lem:tail}
+    设 $X_{\mathfrak{m}} = N\mathfrak{m}/(8B_K) \ge 1$, 则对 $\sigma \in [1,2]$ 一致地有
+    \begin{equation}\label{eq:tail-X}
+        \max_{\chi\neq\chi_0}|R_{\chi,\mathfrak{m}}(\sigma,X_{\mathfrak{m}})| \ll_K 1,\qquad \sum_{\chi\neq\chi_0}|R_{\chi,\mathfrak{m}}(\sigma,X_{\mathfrak{m}})|^2 \ll_K 1.
+    \end{equation}
+    当 $1 \le T \le X_{\mathfrak{m}}$ 时有
+    \begin{equation}\label{eq:tail-short}
+        \max_{\chi\neq\chi_0}|R_{\chi,\mathfrak{m}}(\sigma,T)| \ll_K \log N\mathfrak{m},\qquad \sum_{\chi\neq\chi_0}|R_{\chi,\mathfrak{m}}(\sigma,T)|^2 \ll_K \frac{h_{\mathfrak{m}}}{T} + 1.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    由 Abel 求和法知
+    \[
+        L_K(\sigma,\chi) = \sum_{\substack{(\mathfrak{a},\mathfrak{m})=1\\ N\mathfrak{a}\le T}}\frac{\chi(\mathfrak{a})}{(N\mathfrak{a})^\sigma} - \frac{A(T,\chi)}{T^\sigma} + \sigma\int_T^\infty\frac{A(t,\chi)}{t^{\sigma + 1}}\,\mathrm{d}t,
+    \]
+    所以
+    \begin{equation}\label{eq:R_chi}
+        R_{\chi,\mathfrak{m}}(\sigma,T) = -\frac{A(T,\chi)}{T^\sigma} + \sigma\int_T^\infty\frac{A(t,\chi)}{t^{\sigma + 1}}\,\mathrm{d}t = \sum_{C\in\mathrm{Cl}_\mathfrak{m}}\chi(C)\left(-\frac{E_{\mathfrak{m},C}(T)}{T^\sigma} + \sigma\int_T^\infty E_{\mathfrak{m},C}(t)t^{-\sigma-1}\,\mathrm{d}t\right).
+    \end{equation}
+    由式~\eqref{eq:ray-count} 得
+    \begin{equation}\label{eq:ECq}
+        \left|-\frac{E_{\mathfrak{m},C}(T)}{T^\sigma} + \sigma\int_T^\infty E_{\mathfrak{m},C}(t)t^{-\sigma - 1}\,\mathrm{d}t\right| \ll_K (N\mathfrak{m})^{-1/2}T^{1/2-\sigma} + T^{-\sigma},
+    \end{equation}
+    取 $T = X_{\mathfrak{m}} \asymp_K N\mathfrak{m}$ 并注意到 $h_\mathfrak{m} \ll_K N\mathfrak{m}$ 和 $\sigma \ge 1$ 即得
+    \[
+        \max_{\chi\neq\chi_0}|R_{\chi,\mathfrak{m}}(\sigma,X_{\mathfrak{m}})| \ll_K h_\mathfrak{m}(N\mathfrak{m})^{-\sigma} \ll_K 1.
+    \]
+    由特征正交性知
+    \begin{align*}
+        \sum_{\chi\neq\chi_0}|R_{\chi,\mathfrak{m}}(\sigma,X_{\mathfrak{m}})|^2
+        &= h_\mathfrak{m}\sum_{C\in\mathrm{Cl}_\mathfrak{m}}\left(-\frac{E_{\mathfrak{m},C}(X_{\mathfrak{m}})}{X_{\mathfrak{m}}^\sigma} + \sigma\int_{X_{\mathfrak{m}}}^\infty E_{\mathfrak{m},C}(t)t^{-\sigma-1}\,\mathrm{d}t\right)^2\\
+        &\quad - \left|\sum_{C\in\mathrm{Cl}_\mathfrak{m}}\left(-\frac{E_{\mathfrak{m},C}(X_{\mathfrak{m}})}{X_{\mathfrak{m}}^\sigma} + \sigma\int_{X_{\mathfrak{m}}}^\infty E_{\mathfrak{m},C}(t)t^{-\sigma-1}\,\mathrm{d}t\right)\right|^2\\
+        &\ll_K h_\mathfrak{m}^2 (N\mathfrak{m})^{-2\sigma} \ll_K 1.
+    \end{align*}
+
+    对于 $1 \le T \le X_{\mathfrak{m}}$, 有
+    \[
+        R_{\chi,\mathfrak{m}}(\sigma,T) = R_{\chi,\mathfrak{m}}(\sigma,X_{\mathfrak{m}}) + \sum_{\substack{(\mathfrak{a},\mathfrak{m})=1\\ T<N\mathfrak{a}\le X_{\mathfrak{m}}}}\frac{\chi(\mathfrak{a})}{(N\mathfrak{a})^\sigma},
+    \]
+    结合式~\eqref{eq:ordinary-harmonic} 和 $X_{\mathfrak{m}} \asymp_K N\mathfrak{m}$ 得
+    \[
+        \max_{\chi\neq\chi_0}|R_{\chi,\mathfrak{m}}(\sigma,T)| \ll_K 1 + \sum_{T<N\mathfrak{a}\le X_{\mathfrak{m}}}\frac{1}{(N\mathfrak{a})^\sigma} \ll_K \log N\mathfrak{m}.
+    \]
+    再由特征正交性知
+    \begin{align*}
+        \sum_{\chi\neq\chi_0}|R_{\chi,\mathfrak{m}}(\sigma,T)|^2
+        &= \sum_{\chi\neq\chi_0}\left|R_{\chi,\mathfrak{m}}(\sigma,X_{\mathfrak{m}}) + \sum_{\substack{(\mathfrak{a},\mathfrak{m})=1\\ T<N\mathfrak{a}\le X_{\mathfrak{m}}}}\frac{\chi(\mathfrak{a})}{(N\mathfrak{a})^\sigma}\right|^2\\
+        &\le 2\sum_{\chi\neq\chi_0}|R_{\chi,\mathfrak{m}}(\sigma,X_{\mathfrak{m}})|^2 + 2\sum_{\chi\in\widehat{\mathrm{Cl}_\mathfrak{m}}}\left|\sum_{C\in\mathrm{Cl}_\mathfrak{m}}\chi(C)\sum_{\substack{\mathfrak{a}\in C\\ T<N\mathfrak{a}\le X_{\mathfrak{m}}}}\frac{1}{(N\mathfrak{a})^\sigma}\right|^2\\
+        &= 2\sum_{\chi\neq\chi_0}|R_{\chi,\mathfrak{m}}(\sigma,X_{\mathfrak{m}})|^2 + 2h_\mathfrak{m}\sum_{C\in\mathrm{Cl}_\mathfrak{m}}\left(\sum_{\substack{\mathfrak{a}\in C\\ T<N\mathfrak{a}\le X_{\mathfrak{m}}}}\frac{1}{(N\mathfrak{a})^\sigma}\right)^2,
+    \end{align*}
+    由引理~\ref{lem:ray-uniqueness} 知上式第二项内层和中至多只有一项, 再结合式~\eqref{eq:tail-X} 与~\eqref{eq:square-tail} 得
+    \[
+        \sum_{\chi\neq\chi_0}|R_{\chi,\mathfrak{m}}(\sigma,T)|^2 \ll_K 1 + h_\mathfrak{m}\sum_{\substack{(\mathfrak{a},\mathfrak{m})=1\\ T<N\mathfrak{a}\le X_{\mathfrak{m}}}}\frac{1}{(N\mathfrak{a})^{2\sigma}} \le 1 + h_\mathfrak{m}\sum_{N\mathfrak{a}>T}\frac{1}{(N\mathfrak{a})^2} \ll_K 1 + \frac{h_\mathfrak{m}}{T},
+    \]
+    引理得证.
+\end{proof}
+
+\begin{lemma}\label{lem:divisor}
+    对任意实数 $z \ge 1$, 实数 $\varepsilon > 0$ 及满足 $N\mathfrak{a} \ge e^e$ 的整理想 $\mathfrak{a}$ 有
+    \begin{equation}\label{eq:divisor-sharp}
+        d_{z,K}(\mathfrak{a}) \ll_{z,\varepsilon} \exp\left((\log z + \varepsilon)\frac{\log N\mathfrak{a}}{\log\log N\mathfrak{a}}\right).
+    \end{equation}
+    对任意实数 $z > 0$, $\eta > 0$ 及整理想 $\mathfrak{a}$, 还有
+    \[
+        d_{z,K}(\mathfrak{a}) \ll_{z,\eta} (N\mathfrak{a})^\eta, \qquad 1 \le D_{z,K}(\mathfrak{m}) \le D_{z,K}(\mathcal{O}_K) < \infty.
+    \]
+\end{lemma}
+\begin{proof}
+    数域 $K$ 的非零整理想组成 Knopfmacher 的抽象解析数论框架~\cite{KnopfmacherBook} 下的算术半群, 由~\cite[Lemma 1.1]{Knopfmacher1975} 得
+    \[
+        \limsup_{N\mathfrak{a}\to\infty}\frac{\log d_{z,K}(\mathfrak{a})}{\log N\mathfrak{a}/\log\log N\mathfrak{a}} \le \log z,
+    \]
+    故当 $z \ge 1$ 时式~\eqref{eq:divisor-sharp} 成立.
+
+    当 $0 < z < 1$ 时 $d_{z,K}(\mathfrak{a}) \le 1$, 故 $d_{z,K}(\mathfrak{a}) \ll_{z,\eta}(N\mathfrak{a})^{\eta}$, 当 $z \ge 1$ 时, 在式~\eqref{eq:divisor-sharp} 中取 $\varepsilon = \eta/2$, 同样有 $d_{z,K}(\mathfrak{a}) \ll_{z,\eta}(N\mathfrak{a})^{\eta}$. 取 $\eta = 1/4$, 由式~\eqref{eq:D} 知 $1 \le D_{z,K}(\mathfrak{m}) \le D_{z,K}(\mathcal{O}_K)  \ll_z \zeta_K(3/2) < \infty$.
+\end{proof}
+
+
+
+
+
+
+
+
+
+\section{定理 \texorpdfstring{\ref{thm:second}}{1.1} 的证明}
+
+\begin{proof}
+    设 $X_{\mathfrak{q}} = Q/(8B_K)$, 由 $L_K(1,\chi) = P_{\chi,\mathfrak{q}}(X_{\mathfrak{q}}) + R_{\chi,\mathfrak{q}}(X_{\mathfrak{q}})$ 得
+    \[
+        \sum_{\chi \neq \chi_0} |L_K(1,\chi)|^2
+        = \sum_{\chi \neq \chi_0} |P_{\chi,\mathfrak{q}}(X_{\mathfrak{q}})|^2 + 2\operatorname{Re}\sum_{\chi \neq \chi_0} P_{\chi,\mathfrak{q}}(X_{\mathfrak{q}})\overline{R_{\chi,\mathfrak{q}}(X_{\mathfrak{q}})} + \sum_{\chi \neq \chi_0} |R_{\chi,\mathfrak{q}}(X_{\mathfrak{q}})|^2.
+    \]
+    对于上式第一项, 由特征的正交性得
+    \[
+        \sum_{\chi \neq \chi_0} |P_{\chi,\mathfrak{q}}(X_{\mathfrak{q}})|^2
+        = h_{\mathfrak{q}} \sum_{C \in \mathrm{Cl}_{\mathfrak{q}}} \left(\sum_{\substack{\mathfrak{a} \in C \\ N\mathfrak{a} \le X_{\mathfrak{q}}}} \frac{1}{N\mathfrak{a}}\right)^2 - \left(\sum_{\substack{N\mathfrak{a} \le X_{\mathfrak{q}} \\ (\mathfrak{a}, \mathfrak{q}) = 1}} \frac{1}{N\mathfrak{a}}\right)^2,
+    \]
+    由引理~\ref{lem:ray-uniqueness} 知内层和中至多只有一项, 所以
+    \begin{align*}
+        \sum_{\chi \neq \chi_0} |P_{\chi,\mathfrak{q}}(X_{\mathfrak{q}})|^2
+        &= h_{\mathfrak{q}} \sum_{\substack{N\mathfrak{a} \le X_{\mathfrak{q}} \\ (\mathfrak{a}, \mathfrak{q}) = 1}} \frac{1}{(N\mathfrak{a})^2} - H_{\mathfrak{q}}(X_{\mathfrak{q}})^2 \\
+        &= h_{\mathfrak{q}} L_K(2,\chi_0) - h_{\mathfrak{q}} \sum_{\substack{N\mathfrak{a} > X_{\mathfrak{q}} \\ (\mathfrak{a}, \mathfrak{q}) = 1}} \frac{1}{(N\mathfrak{a})^2} - H_{\mathfrak{q}}(X_{\mathfrak{q}})^2 \\
+        &= h_{\mathfrak{q}} \zeta_K(2) \prod_{\mathfrak{p} \mid \mathfrak{q}} \left(1 - \frac{1}{(N\mathfrak{p})^2}\right) - H_{\mathfrak{q}}(X_{\mathfrak{q}})^2 + O_K(1),
+    \end{align*}
+    其中最后一步使用了式~\eqref{eq:square-tail}.
+
+    对于交叉项, 代入式~\eqref{eq:R_chi} 并利用特征的正交性得
+    \begin{align*}
+        \sum_{\chi \neq \chi_0} P_{\chi,\mathfrak{q}}(X_{\mathfrak{q}})\overline{R_{\chi,\mathfrak{q}}(X_{\mathfrak{q}})}
+        &= \sum_{\substack{N\mathfrak{a} \le X_{\mathfrak{q}} \\ (\mathfrak{a}, \mathfrak{q}) = 1}} \frac{1}{N\mathfrak{a}}
+        \sum_{C \in \mathrm{Cl}_{\mathfrak{q}}} \left(-\frac{E_{\mathfrak{q},C}(X_{\mathfrak{q}})}{X_{\mathfrak{q}}} + \int_{X_{\mathfrak{q}}}^\infty \frac{E_{\mathfrak{q},C}(t)}{t^2}\,\mathrm{d}t\right)
+        \sum_{\chi \neq \chi_0} \chi(\mathfrak{a})\overline{\chi(C)} \\
+        &= h_{\mathfrak{q}} \sum_{\substack{N\mathfrak{a} \le X_{\mathfrak{q}} \\ (\mathfrak{a}, \mathfrak{q}) = 1}} \frac{1}{N\mathfrak{a}}
+        \left(-\frac{E_{\mathfrak{q}, [\mathfrak{a}]}(X_{\mathfrak{q}})}{X_{\mathfrak{q}}} + \int_{X_{\mathfrak{q}}}^\infty \frac{E_{\mathfrak{q}, [\mathfrak{a}]}(t)}{t^2}\,\mathrm{d}t\right) \\
+        &\quad - H_{\mathfrak{q}}(X_{\mathfrak{q}}) \sum_{C \in \mathrm{Cl}_{\mathfrak{q}}} \left(-\frac{E_{\mathfrak{q},C}(X_{\mathfrak{q}})}{X_{\mathfrak{q}}} + \int_{X_{\mathfrak{q}}}^\infty \frac{E_{\mathfrak{q},C}(t)}{t^2}\,\mathrm{d}t\right),
+    \end{align*}
+    再由式~\eqref{eq:ECq} 和式~\eqref{eq:ordinary-harmonic} 得
+    \[
+        \left|\sum_{\chi \neq \chi_0} P_{\chi,\mathfrak{q}}(X_{\mathfrak{q}})\overline{R_{\chi,\mathfrak{q}}(X_{\mathfrak{q}})}\right|
+        \ll_K \frac{h_{\mathfrak{q}}}{Q} H_{\mathfrak{q}}(X_{\mathfrak{q}}) \ll_K \log Q.
+    \]
+    最后, 式~\eqref{eq:tail-X} 说明第三项 $\ll_K 1$, 所以
+    \[
+        \sum_{\chi \neq \chi_0} |L_K(1,\chi)|^2
+        = h_{\mathfrak{q}} \zeta_K(2) \prod_{\mathfrak{p} \mid \mathfrak{q}} \left(1 - \frac{1}{(N\mathfrak{p})^2}\right) - H_{\mathfrak{q}}(X_{\mathfrak{q}})^2 + O_K(\log Q).
+    \]
+    由式~\eqref{eq:coprime-harmonic} 得
+    \begin{align*}
+        H_{\mathfrak{q}}(X_{\mathfrak{q}})^2
+        &= \frac{\lambda_K^2 \varphi_K(\mathfrak{q})^2}{Q^2} \left(\log Q + \sum_{\mathfrak{p} \mid \mathfrak{q}} \frac{\log N\mathfrak{p}}{N\mathfrak{p} - 1}\right)^2 + O_K\left(\frac{\varphi_K(\mathfrak{q})}{Q} \left(\log Q + \sum_{\mathfrak{p} \mid \mathfrak{q}} \frac{\log N\mathfrak{p}}{N\mathfrak{p} - 1}\right)\right) + O_K(1),
+    \end{align*}
+    利用
+    \[
+        \sum_{\mathfrak{p} \mid \mathfrak{q}} \frac{\log N\mathfrak{p}}{N\mathfrak{p} - 1} \le \sum_{\mathfrak{p} \mid \mathfrak{q}} \log N\mathfrak{p} \le \log Q
+    \]
+    和 $\varphi_K(\mathfrak{q}) \le Q$, 整理得
+    \[
+        \sum_{\chi \neq \chi_0} |L_K(1, \chi)|^2
+        = h_{\mathfrak{q}} \zeta_K(2) \prod_{\mathfrak{p} \mid \mathfrak{q}} \left(1 - \frac{1}{(N\mathfrak{p})^2}\right) - \frac{\lambda_K^2 \varphi_K(\mathfrak{q})^2}{Q^2} \left(\log Q + \sum_{\mathfrak{p} \mid \mathfrak{q}} \frac{\log N\mathfrak{p}}{N\mathfrak{p} - 1}\right)^2 + O_K(\log Q),
+    \]
+    定理得证.
+\end{proof}
+
+\begin{corollary}\label{cor:prime}
+    对范数足够大的素理想 $\mathfrak{p}$ 有
+    \[
+        \sum_{\substack{\chi \in \widehat{\mathrm{Cl}_{\mathfrak{p}}} \\ \chi \neq \chi_0}} |L_K(1, \chi)|^2
+        = \frac{h_K}{w_K} \zeta_K(2)N\mathfrak{p} - \lambda_K^2 (\log N\mathfrak{p})^2 + O_K(\log N\mathfrak{p}).
+    \]
+\end{corollary}
+\begin{proof}
+    设 $u \in \mathcal{O}_K^\times$ 为不等于 $1$ 的单位, 因为 $K$ 是虚二次域, 所以 $0 < N_{K/\mathbb{Q}}(u - 1) = |u - 1|^2 \le 4$. 若 $u \equiv 1 \pmod{\mathfrak{p}}$, 则 $N\mathfrak{p} \mid |u - 1|^2$, 从而当 $N\mathfrak{p} > 4$ 时必有 $w_{\mathfrak{p}} = 1$. 又因 $\varphi_K(\mathfrak{p}) = N\mathfrak{p} - 1$, 故 $h_{\mathfrak{p}} = h_K(N\mathfrak{p} - 1)/w_K$. 在定理~\ref{thm:second} 中取 $\mathfrak{q} = \mathfrak{p}$, 注意到
+    \[
+        h_{\mathfrak{p}} \zeta_K(2) \left(1 - \frac{1}{(N\mathfrak{p})^2}\right)
+        = \frac{h_K}{w_K} \zeta_K(2)N\mathfrak{p} + O_K(1)
+    \]
+    及
+    \[
+        \frac{\varphi_K(\mathfrak{p})}{N\mathfrak{p}} \left(\log N\mathfrak{p} + \frac{\log N\mathfrak{p}}{N\mathfrak{p} - 1}\right)
+        = \frac{N\mathfrak{p} - 1}{N\mathfrak{p}} \cdot \frac{N\mathfrak{p}}{N\mathfrak{p} - 1} \log N\mathfrak{p}
+        = \log N\mathfrak{p},
+    \]
+    代入整理即得结论.
+\end{proof}
+
+例如, 取 $K = \mathbb{Q}(i)$ 时有 $h_K = 1$, $w_K = 4$, $|D_K| = 4$, 从而 $\lambda_K = \pi/4$, 且 $\zeta_{\mathbb{Q}(i)}(2) = \pi^2G/6$, 其中 $G$ 为 Catalan 常数. 由推论~\ref{cor:prime} 立得, 对范数足够大的素理想 $\mathfrak{p} \subseteq \mathbb{Z}[i]$ 有
+\[
+    \sum_{\substack{\chi \in \widehat{\mathrm{Cl}_{\mathfrak{p}}} \\ \chi \neq \chi_0}} |L_{\mathbb{Q}(i)}(1, \chi)|^2
+    = \frac{\pi^2 G}{24} N\mathfrak{p} - \frac{\pi^2}{16} (\log N\mathfrak{p})^2 + O(\log N\mathfrak{p}).
+\]
+
+
+
+
+
+
+
+\section{定理 \texorpdfstring{\ref{thm:mixed}}{1.2} 的证明}
+
+\begin{proof}
+    设 $D = N\mathfrak{d}$, 并令
+    \[
+        \mathfrak{c} = \prod_{\substack{\mathfrak{p} \mid \mathfrak{q} \\ \mathfrak{p} \nmid \mathfrak{d}}}\mathfrak{p}.
+    \]
+    则 $(\mathfrak{c}, \mathfrak{d}) = 1$, $\mathfrak{c} \mid \mathfrak{q}/\mathfrak{d}$, 故 $N\mathfrak{c} \le Q/D$.
+
+    先设 $D < 8B_K$, 满足该条件的理想 $\mathfrak{d}$ 只有有限个, 所以对所有这样的 $\mathfrak{d}$ 和 $\psi \neq \chi_{0,\mathfrak{d}}$, 一致地有 $|L_K(1, \psi)| \ll_K 1$, 故
+    \[
+        |L_K(1, \psi\chi_0)| = |L_K(1, \psi)|\prod_{\mathfrak{p} \mid \mathfrak{c}}\left|1-\frac{\psi(\mathfrak{p})}{N\mathfrak{p}}\right| \ll_K \prod_{\mathfrak{p} \mid \mathfrak{c}}\left(1 + \frac{1}{N\mathfrak{p}}\right) \le \sum_{N\mathfrak{a} \le Q}\frac{1}{N\mathfrak{a}} \ll_K \log Q.
+    \]
+    又因 $D_{u,v,K}(\mathfrak{q}) \le D_{m,K}(\mathcal{O}_K) \ll_{K, m} 1$, 所以对任意实数 $\varepsilon > 0$,
+    \begin{align*}
+        \left|\sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}} L_K(1, \psi\chi_0)^u \overline{L_K(1, \psi\chi_0)}^v - h_{\mathfrak{d}}D_{u,v,K}(\mathfrak{q})\right|&\le \sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}} |L_K(1, \psi\chi_0)|^{u+v} + |h_{\mathfrak{d}}D_{u,v,K}(\mathfrak{q})|\\
+        &\ll_{K,m} (\log Q)^{2m}\\
+        &\ll_{K,m,\varepsilon}\exp\left((2\log m + \varepsilon)\frac{\log Q}{\log\log Q}\right).
+    \end{align*}
+
+    下设 $D \ge 8B_K$, 取
+    \[
+        X_{\mathfrak{d}} = \frac{D}{8B_K}, \qquad X_{\mathfrak{q}} = \frac{Q}{8B_K},
+    \]
+    于是 $1 \le X_{\mathfrak{d}} \le X_{\mathfrak{q}}$. 对正整数 $r$, 令
+    \[
+        \mathbf{d}_r(\mathfrak{a}) := \sum_{\substack{\mathfrak{a}_1\cdots\mathfrak{a}_r = \mathfrak{a} \\ N\mathfrak{a}_j \le X_{\mathfrak{q}}}}1,
+    \]
+    并令 $\mathbf{d}_0(\mathfrak{a}) = d_{0,K}(\mathfrak{a})$. 显然 $0 \le \mathbf{d}_r(\mathfrak{a}) \le d_{r,K}(\mathfrak{a}) \le d_{m,K}(\mathfrak{a})$ 对所有 $0 \le r \le m$ 成立, 且当 $N\mathfrak{a} \le X_{\mathfrak{d}}$ 时 $\mathbf{d}_r(\mathfrak{a}) = d_{r,K}(\mathfrak{a})$. 对 $C \in \mathrm{Cl}_{\mathfrak{d}}$, 记
+    \[
+        A_{C,r} := \sum_{\substack{\mathfrak{a} \in C, \ (\mathfrak{a}, \mathfrak{q}) = 1 \\ N\mathfrak{a} \le X_{\mathfrak{d}}}}\frac{d_{r,K}(\mathfrak{a})}{N\mathfrak{a}}, \qquad B_{C,r} := \sum_{\substack{\mathfrak{a} \in C, \ (\mathfrak{a}, \mathfrak{q}) = 1 \\ X_{\mathfrak{d}}<N\mathfrak{a} \le X_{\mathfrak{q}}^r}}\frac{\mathbf{d}_r(\mathfrak{a})}{N\mathfrak{a}}.
+    \]
+    则有
+    \[
+        P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^r = \sum_{C \in \mathrm{Cl}_{\mathfrak{d}}}\psi(C)(A_{C,r} + B_{C,r}), \qquad H_{\mathfrak{q}}(X_{\mathfrak{q}})^r = \sum_{C \in \mathrm{Cl}_{\mathfrak{d}}}(A_{C,r} + B_{C,r}).
+    \]
+    由特征正交性,
+    \begin{equation}\label{eq:mixed-P-orth}
+        \sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}}P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^u\overline{P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}^v = h_{\mathfrak{d}}\sum_{C \in \mathrm{Cl}_{\mathfrak{d}}}(A_{C,u} + B_{C,u})(A_{C,v} + B_{C,v})-H_{\mathfrak{q}}(X_{\mathfrak{q}})^{u + v}.
+    \end{equation}
+
+    由引理~\ref{lem:ray-uniqueness},
+    \[
+        h_{\mathfrak{d}}\sum_{C \in \mathrm{Cl}_{\mathfrak{d}}}A_{C,u}A_{C,v} = h_{\mathfrak{d}}D_{u,v,K}(\mathfrak{q}) -h_{\mathfrak{d}}\sum_{\substack{(\mathfrak{a}, \mathfrak{q}) = 1 \\ N\mathfrak{a}>X_{\mathfrak{d}}}}\frac{d_{u,K}(\mathfrak{a})d_{v,K}(\mathfrak{a})}{(N\mathfrak{a})^2}.
+    \]
+    现记
+    \[
+        f(t) = \exp\left((2\log m + \varepsilon/2)\frac{\log t}{\log\log t}\right), \qquad t \ge e^e.
+    \]
+    在引理~\ref{lem:divisor} 中取 $\varepsilon/4$ 得
+    \[
+        d_{m,K}(\mathfrak{a})^2 \ll_{m, \varepsilon} f(N\mathfrak{a}),
+    \]
+    再利用
+    \[
+        \frac{\log(t^2)}{\log\log(t^2)} = \frac{2\log t}{\log\log t + \log 2} \le \frac{2\log t}{\log\log t}
+    \]
+    得
+    \[
+        \max_{N\mathfrak{a} \le t^2}d_{m,K}(\mathfrak{a}) \ll_{m, \varepsilon} f(t).
+    \]
+    由引理~\ref{lem:1} 知 $h_\mathfrak{d}\ll_K D \asymp_K X_\mathfrak{d}$, 故有
+    \begin{align*}
+        h_{\mathfrak{d}}\sum_{\substack{(\mathfrak{a}, \mathfrak{q}) = 1 \\ N\mathfrak{a}>X_{\mathfrak{d}}}}\frac{d_{u,K}(\mathfrak{a})d_{v,K}(\mathfrak{a})}{(N\mathfrak{a})^2} &\le h_{\mathfrak{d}}\sum_{N\mathfrak{a}>X_{\mathfrak{d}}}\frac{d_{m,K}(\mathfrak{a})^2}{(N\mathfrak{a})^2}\\
+        &\ll_{K, m, \varepsilon} X_{\mathfrak{d}}\sum_{N\mathfrak{a}>X_{\mathfrak{d}}}\frac{f(N\mathfrak{a})}{(N\mathfrak{a})^2} \\
+        &= X_\mathfrak{d}\sum_{N\mathfrak{a}>X_{\mathfrak{d}}}\frac{f(N\mathfrak{a})}{(N\mathfrak{a})^{1/2}}\cdot\frac{1}{(N\mathfrak{a})^{3/2}},
+    \end{align*}
+    注意到存在足够大的 $t_0$, 使得 $f(t)t^{-1/2}$ 在 $t \ge t_0$ 上单调递减, 故对足够大的 $X_\mathfrak{d}$ 有
+    \[
+        h_{\mathfrak{d}}\sum_{\substack{(\mathfrak{a}, \mathfrak{q}) = 1 \\ N\mathfrak{a}>X_{\mathfrak{d}}}}\frac{d_{u,K}(\mathfrak{a})d_{v,K}(\mathfrak{a})}{(N\mathfrak{a})^2} \ll_{K,m,\varepsilon} X_{\mathfrak{d}}^{1/2}f(X_{\mathfrak{d}})\sum_{N\mathfrak{a}>X_{\mathfrak{d}}}(N\mathfrak{a})^{-3/2}   \ll_{K, m, \varepsilon} f(X_{\mathfrak{d}}) \le f(Q),
+    \]
+    其中使用了式~\eqref{eq:square-tail}, 故
+    \[
+        h_{\mathfrak{d}}\sum_{C \in \mathrm{Cl}_{\mathfrak{d}}}A_{C,u}A_{C,v} = h_{\mathfrak{d}}D_{u,v,K}(\mathfrak{q}) + O_{K, m, \varepsilon}(f(Q)).
+    \]
+
+    对 $1 \le r \le m$, 将 $B_{C,r}$ 的定义展开为
+    \[
+        B_{C,r} = \sum_{\substack{N\mathfrak{a}_1,\dots,N\mathfrak{a}_r \le X_{\mathfrak{q}},\ (\mathfrak{a}_j,\mathfrak{q}) = 1 \\ [\mathfrak{a}_1\cdots\mathfrak{a}_r] = C,\ N(\mathfrak{a}_1\cdots\mathfrak{a}_r) > X_{\mathfrak{d}}}} \frac{1}{N\mathfrak{a}_1\cdots N\mathfrak{a}_r}.
+    \]
+    对满足和式条件的每一组 $(\mathfrak{a}_1,\dots,\mathfrak{a}_r)$, 取
+    \[
+        s = \min\{j \in \{1,\dots,r\} : N(\mathfrak{a}_1\cdots\mathfrak{a}_j) > X_{\mathfrak{d}}\},
+    \]
+    即
+    \[
+        N(\mathfrak{a}_1\cdots\mathfrak{a}_{s-1}) \le X_{\mathfrak{d}}, \qquad X_{\mathfrak{d}} < N(\mathfrak{a}_1\cdots\mathfrak{a}_{s}) \le X_{\mathfrak{d}}N\mathfrak{a}_s \le X_{\mathfrak{d}}X_{\mathfrak{q}} \le Q^2,
+    \]
+    并且在 $\mathrm{Cl}_{\mathfrak{d}}$ 中有射线类的等式
+    \[
+        [\mathfrak{a}_1\cdots\mathfrak{a}_s] = C[\mathfrak{a}_{s+1}\cdots\mathfrak{a}_r]^{-1}.
+    \]
+    将求和按 $s$ 分类得
+    \begin{align*}
+        B_{C,r} &= \sum_{s = 1}^r \sum_{\substack{N\mathfrak{a}_{s + 1}, \dots, N\mathfrak{a}_r \le X_{\mathfrak{q}} \\ (\mathfrak{a}_j, \mathfrak{q}) = 1}}\frac{1}{N\mathfrak{a}_{s + 1}\cdots N\mathfrak{a}_r}
+        \sum_{\substack{[\mathfrak{a}_1\cdots\mathfrak{a}_s] = C[\mathfrak{a}_{s+1}\cdots\mathfrak{a}_r]^{-1}\\ N\mathfrak{a}_1,\dots,N\mathfrak{a}_s \le X_{\mathfrak{q}},\,(\mathfrak{a}_j,\mathfrak{q})=1 \\ N(\mathfrak{a}_1\cdots\mathfrak{a}_{s-1}) \le X_{\mathfrak{d}}<N(\mathfrak{a}_1\cdots\mathfrak{a}_s) \le X_{\mathfrak{d}}X_{\mathfrak{q}}}}\frac{1}{N(\mathfrak{a}_1\cdots\mathfrak{a}_s)}\\
+        &\le \sum_{s = 1}^r\sum_{\substack{N\mathfrak{a}_{s + 1}, \dots, N\mathfrak{a}_r \le X_{\mathfrak{q}} \\ (\mathfrak{a}_j, \mathfrak{q}) = 1}}\frac{1}{N\mathfrak{a}_{s + 1}\cdots N\mathfrak{a}_r}
+        \sum_{\substack{\mathfrak{a} \in C[\mathfrak{a}_{s + 1}\cdots\mathfrak{a}_r]^{-1} \\ X_{\mathfrak{d}}<N\mathfrak{a} \le X_{\mathfrak{d}}X_{\mathfrak{q}}}}\frac{d_{m,K}(\mathfrak{a})}{N\mathfrak{a}}.
+    \end{align*}
+    由式~\eqref{eq:ray-count} 及类数公式, 当 $t \ge X_{\mathfrak{d}}$ 时有 $M_{\mathfrak{d},C'}(t) \ll_K t/D$. 因而对每个 $C' \in \mathrm{Cl}_{\mathfrak{d}}$ 有
+    \[
+        \sum_{\substack{\mathfrak{a} \in C' \\ X_{\mathfrak{d}}<N\mathfrak{a} \le X_{\mathfrak{d}}X_{\mathfrak{q}}}}\frac{1}{N\mathfrak{a}}
+        = \frac{M_{\mathfrak{d},C'}(X_{\mathfrak{d}}X_{\mathfrak{q}})}{X_{\mathfrak{d}}X_{\mathfrak{q}}}-\frac{M_{\mathfrak{d},C'}(X_{\mathfrak{d}})}{X_{\mathfrak{d}}} + \int_{X_{\mathfrak{d}}}^{X_{\mathfrak{d}}X_{\mathfrak{q}}}\frac{M_{\mathfrak{d},C'}(t)}{t^2}\,\mathrm{d}t \ll_K \frac{\log Q}{D},
+    \]
+    由于上述和式中的 $\mathfrak{a}$ 满足 $N\mathfrak{a}\le X_{\mathfrak{d}}X_{\mathfrak{q}}\le Q^2$, 在 $\max_{N\mathfrak{a}\le t^2}d_{m,K}(\mathfrak{a})\ll_{m,\varepsilon}f(t)$ 中取 $t=Q$ 得 $d_{m,K}(\mathfrak{a})\ll_{m,\varepsilon}f(Q)$, 结合 $H_{\mathfrak{q}}(X_{\mathfrak{q}}) \ll_K \log Q$ 和 $r \le m$ 即得
+    \[
+        B_{C,r} \ll_{K, m, \varepsilon} \frac{f(Q)\log Q}{D}\sum_{s = 1}^r H_\mathfrak{q}(X_{\mathfrak{q}})^{r-s} \ll_{K, m, \varepsilon} \frac{f(Q)(\log Q)^m}{D}.
+    \]
+    因此
+    \begin{align*}
+        h_{\mathfrak{d}}\sum_{C\in\mathrm{Cl}_{\mathfrak{d}}}\left(A_{C,u}B_{C,v} + B_{C,u}A_{C,v} + B_{C,u}B_{C,v}\right)
+        &\le h_{\mathfrak{d}}\left(\max_{C\in\mathrm{Cl}_{\mathfrak{d}}} B_{C,v}\right)H_{\mathfrak{q}}(X_{\mathfrak{q}})^u + h_{\mathfrak{d}}\left(\max_{C\in\mathrm{Cl}_{\mathfrak{d}}} B_{C,u}\right)H_{\mathfrak{q}}(X_{\mathfrak{q}})^v\\
+        &\ll_{K, m, \varepsilon} f(Q)(\log Q)^{2m}\\
+        &\ll_{K, m, \varepsilon} \exp\left((2\log m + \varepsilon/2)\frac{\log Q}{\log\log Q}\right) \exp\left(\frac{\varepsilon}{2}\frac{\log Q}{\log\log Q}\right)\\
+        &= \exp\left((2\log m + \varepsilon)\frac{\log Q}{\log\log Q}\right).
+    \end{align*}
+    将以上估计代入式~\eqref{eq:mixed-P-orth} 给出
+    \begin{equation}\label{eq:mixed-P-final}
+        \sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}}P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^u\overline{P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}^v = h_{\mathfrak{d}}D_{u,v,K}(\mathfrak{q}) + O_{K,m,\varepsilon}\left(\exp\left((2\log m + \varepsilon)\frac{\log Q}{\log\log Q}\right)\right).
+    \end{equation}
+
+    下面估计 $R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})$. 由于 $\chi_0(\mathfrak{a}) = \sum_{\mathfrak{b} \mid (\mathfrak{a},\mathfrak{q})} \mu_K(\mathfrak{b}) = \chi_{0,\mathfrak{d}}(\mathfrak{a}) \sum_{\mathfrak{b} \mid (\mathfrak{a},\mathfrak{c})} \mu_K(\mathfrak{b})$, 故对任意 $\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}}$, $\psi \neq \chi_{0,\mathfrak{d}}$, 有
+    \[
+        P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})
+        = \sum_{N\mathfrak{a} \le X_{\mathfrak{q}}} \frac{\psi(\mathfrak{a})\chi_0(\mathfrak{a})}{N\mathfrak{a}}
+        = \sum_{N\mathfrak{a} \le X_{\mathfrak{q}}} \sum_{\mathfrak{b} \mid (\mathfrak{a},\mathfrak{c})} \frac{\mu_K(\mathfrak{b})\psi(\mathfrak{a})}{N\mathfrak{a}}
+        = \sum_{\mathfrak{b} \mid \mathfrak{c}} \mu_K(\mathfrak{b}) \sum_{\substack{N\mathfrak{a} \le X_{\mathfrak{q}} \\ \mathfrak{b} \mid \mathfrak{a}}} \frac{\psi(\mathfrak{a})}{N\mathfrak{a}},
+    \]
+    设 $\mathfrak{a} = \mathfrak{a}'\mathfrak{b}$, 则
+    \[
+        P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})
+        = \sum_{\mathfrak{b} \mid \mathfrak{c}} \frac{\mu_K(\mathfrak{b})\psi(\mathfrak{b})}{N\mathfrak{b}} \sum_{N\mathfrak{a}' \le X_{\mathfrak{q}}/N\mathfrak{b}} \frac{\psi(\mathfrak{a}')}{N\mathfrak{a}'}
+        = \sum_{\mathfrak{b} \mid \mathfrak{c}} \frac{\mu_K(\mathfrak{b})\psi(\mathfrak{b})}{N\mathfrak{b}} P_{\psi,\mathfrak{d}}(X_{\mathfrak{q}}/N\mathfrak{b}).
+    \]
+    由 $L$-函数的 Euler 乘积知
+    \[
+        L_K(1, \psi\chi_0)
+        = \prod_{\substack{\mathfrak{p} \mid \mathfrak{q} \\ \mathfrak{p} \nmid \mathfrak{d}}} \left(1 - \frac{\psi(\mathfrak{p})}{N\mathfrak{p}}\right) L_K(1, \psi)
+        = \sum_{\mathfrak{b} \mid \mathfrak{c}} \frac{\mu_K(\mathfrak{b})\psi(\mathfrak{b})}{N\mathfrak{b}} L_K(1, \psi),
+    \]
+    两式相减即得
+    \[
+        R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})
+        = \sum_{\mathfrak{b} \mid \mathfrak{c}} \frac{\mu_K(\mathfrak{b})\psi(\mathfrak{b})}{N\mathfrak{b}} R_{\psi,\mathfrak{d}}(X_{\mathfrak{q}}/N\mathfrak{b}).
+    \]
+    对每个 $\mathfrak{b} \mid \mathfrak{c}$, 有 $X_{\mathfrak{q}}/N\mathfrak{b} \ge D/(8B_K) \ge 1$. 对上式右侧使用式~\eqref{eq:R_chi} 并设 $C = C'[\mathfrak{b}]$, 我们有
+    \begin{align*}
+        R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})
+        &= \sum_{\mathfrak{b} \mid \mathfrak{c}} \frac{\mu_K(\mathfrak{b})\psi(\mathfrak{b})}{N\mathfrak{b}} \sum_{C' \in \mathrm{Cl}_{\mathfrak{d}}} \psi(C') \left(-\frac{E_{\mathfrak{d}, C'}(X_{\mathfrak{q}}/N\mathfrak{b})}{X_{\mathfrak{q}}/N\mathfrak{b}} + \int_{X_{\mathfrak{q}}/N\mathfrak{b}}^\infty \frac{E_{\mathfrak{d}, C'}(t)}{t^2}\,\mathrm{d}t\right)\\
+        &= \sum_{C \in \mathrm{Cl}_{\mathfrak{d}}}\psi(C)\sum_{\mathfrak{b} \mid \mathfrak{c}} \frac{\mu_K(\mathfrak{b})}{N\mathfrak{b}} \left(-\frac{E_{\mathfrak{d}, C[\mathfrak{b}]^{-1}}(X_{\mathfrak{q}}/N\mathfrak{b})}{X_{\mathfrak{q}}/N\mathfrak{b}} + \int_{X_{\mathfrak{q}}/N\mathfrak{b}}^\infty \frac{E_{\mathfrak{d}, C[\mathfrak{b}]^{-1}}(t)}{t^2}\,\mathrm{d}t\right),
+    \end{align*}
+    定义记号
+    \[
+        b_C := \sum_{\mathfrak{b} \mid \mathfrak{c}} \frac{\mu_K(\mathfrak{b})}{N\mathfrak{b}} \left(-\frac{E_{\mathfrak{d}, C[\mathfrak{b}]^{-1}}(X_{\mathfrak{q}}/N\mathfrak{b})}{X_{\mathfrak{q}}/N\mathfrak{b}} + \int_{X_{\mathfrak{q}}/N\mathfrak{b}}^\infty \frac{E_{\mathfrak{d}, C[\mathfrak{b}]^{-1}}(t)}{t^2}\,\mathrm{d}t\right),
+    \]
+    即有 $R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}}) = \sum_{C \in \mathrm{Cl}_{\mathfrak{d}}} \psi(C) b_C$. 由式~\eqref{eq:ECq}, $X_{\mathfrak{q}} \asymp_K Q$ 和 $N\mathfrak{c} \le Q/D$ 得
+    \begin{align*}
+        |b_C| &\le \sum_{\mathfrak{b} \mid \mathfrak{c}} \frac{1}{N\mathfrak{b}} \left|-\frac{E_{\mathfrak{d}, C[\mathfrak{b}]^{-1}}(X_{\mathfrak{q}}/N\mathfrak{b})}{X_{\mathfrak{q}}/N\mathfrak{b}} + \int_{X_{\mathfrak{q}}/N\mathfrak{b}}^\infty \frac{E_{\mathfrak{d}, C[\mathfrak{b}]^{-1}}(t)}{t^2}\,\mathrm{d}t\right| \\
+        &\ll_K \sum_{\mathfrak{b} \mid \mathfrak{c}} \frac{1}{N\mathfrak{b}} \sqrt{\frac{N\mathfrak{b}}{DX_{\mathfrak{q}}}}\\
+        &= \frac{1}{\sqrt{DX_{\mathfrak{q}}}} \prod_{\mathfrak{p} \mid \mathfrak{c}} \left(1 + \frac{1}{\sqrt{N\mathfrak{p}}}\right)\\
+        &\le 2\sqrt{\frac{N\mathfrak{c}}{DX_{\mathfrak{q}}}}\\
+        &\ll_K \frac{1}{D}.
+    \end{align*}
+
+    对 $0 \le i \le u$, $0 \le j \le v$ 且 $i + j \ge 1$, 由特征正交性得
+    \begin{align*}
+        &\quad\sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}} P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^{u-i} \overline{P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}^{v-j} R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^i \overline{R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}^j \\
+        &= h_{\mathfrak{d}} \sum_{\substack{N\mathfrak{a}_1,\dots,N\mathfrak{a}_{u-i}\le X_\mathfrak{q}\\N\mathfrak{b}_1,\dots,N\mathfrak{b}_{v-j}\le X_\mathfrak{q}\\(\mathfrak{a}_1\cdots\mathfrak{a}_{u-i},\mathfrak{q})=1\\(\mathfrak{b}_1\cdots\mathfrak{b}_{v-j},\mathfrak{q})=1}} \frac{1}{N(\mathfrak{a}_1\cdots\mathfrak{a}_{u-i}\mathfrak{b}_1\cdots\mathfrak{b}_{v-j})}
+        \sum_{\substack{C_1,\dots,C_i, C'_1,\dots,C'_j\in\mathrm{Cl}_\mathfrak{d} \\ [\mathfrak{a}_1\cdots\mathfrak{a}_{u-i}]C_1\cdots C_i = [\mathfrak{b}_1\cdots\mathfrak{b}_{v-j}]C'_1\cdots C'_j}} b_{C_1}\cdots b_{C_i} b_{C'_1}\cdots b_{C'_j} \\
+        &\quad - H_{\mathfrak{q}}(X_{\mathfrak{q}})^{u+v-i-j} \left(\sum_{C \in \mathrm{Cl}_{\mathfrak{d}}} b_C\right)^{i+j}.
+    \end{align*}
+    由于诸 $|b_{C}|\ll_K D^{-1}$, 结合 $h_\mathfrak{d}\ll_K D$ 和 $H_{\mathfrak{q}}(X_{\mathfrak{q}}) \ll_{K} \log Q$ 得
+    \begin{align*}
+        &\quad\left|\sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}} P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^{u-i} \overline{P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}^{v-j} R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^i \overline{R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}^j\right| \\
+        &\ll_{K,m} h_{\mathfrak{d}} D^{-(i+j)} \sum_{\substack{N\mathfrak{a}_1,\dots,N\mathfrak{a}_{u-i}\le X_\mathfrak{q}\\N\mathfrak{b}_1,\dots,N\mathfrak{b}_{v-j}\le X_\mathfrak{q}\\(\mathfrak{a}_1\cdots\mathfrak{a}_{u-i},\mathfrak{q})=1\\(\mathfrak{b}_1\cdots\mathfrak{b}_{v-j},\mathfrak{q})=1}} \frac{1}{N(\mathfrak{a}_1\cdots\mathfrak{a}_{u-i}\mathfrak{b}_1\cdots\mathfrak{b}_{v-j})} \sum_{\substack{C_1,\dots,C_i, C'_1,\dots,C'_j\in\mathrm{Cl}_\mathfrak{d} \\ [\mathfrak{a}_1\cdots\mathfrak{a}_{u-i}]C_1\cdots C_i = [\mathfrak{b}_1\cdots\mathfrak{b}_{v-j}]C'_1\cdots C'_j}}1\\
+        &\quad + H_{\mathfrak{q}}(X_{\mathfrak{q}})^{u+v-i-j} \\
+        & = \left(h_{\mathfrak{d}}/D\right)^{i+j} H_{\mathfrak{q}}(X_{\mathfrak{q}})^{u+v-i-j} + H_{\mathfrak{q}}(X_{\mathfrak{q}})^{u+v-i-j}\\
+        &\ll_{K,m} (\log Q)^{u+v-i-j}.
+    \end{align*}
+    将该式代入
+    \begin{align*}
+        &\quad\sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}} L_K(1, \psi\chi_0)^u \overline{L_K(1, \psi\chi_0)}^v\\
+        &= \sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}} \left(P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}}) + R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})\right)^u \left(\overline{P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})} + \overline{R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}\right)^v \\
+        &= \sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}} \left(\sum_{i=0}^{u} \binom{u}{i} P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^{u-i} R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^i\right) \left(\sum_{j=0}^{v} \binom{v}{j} \overline{P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}^{v-j} \overline{R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}^j\right) \\
+        &= \sum_{i=0}^{u} \sum_{j=0}^{v} \binom{u}{i}\binom{v}{j} \sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}} P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^{u-i} \overline{P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}^{v-j} R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^i \overline{R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}^j \\
+        &= \sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}} P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^u \overline{P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}^v \\
+        &\quad + \sum_{\substack{0 \le i \le u,\, 0 \le j \le v \\ i+j \ge 1}} \binom{u}{i}\binom{v}{j} \sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}} P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^{u-i} \overline{P_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}^{v-j} R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})^i \overline{R_{\psi\chi_0,\mathfrak{q}}(X_{\mathfrak{q}})}^j
+    \end{align*}
+    并结合式~\eqref{eq:mixed-P-final} 即得定理~\ref{thm:mixed}.
+\end{proof}
+
+\begin{proof}[推论~\ref{cor:special-cases} 的证明]
+    在定理~\ref{thm:mixed} 中取 $\mathfrak{d} = \mathfrak{q}$, $u = v = k$ 即得第一式, 取 $\mathfrak{d} = \mathfrak{q}$, $u = k$, $v = 0$ 即得第二式.
+
+    由 Möbius 反演和定理~\ref{thm:mixed} 知
+    \begin{align*}
+        \sideset{}{^{\ast}}\sum_{\chi \bmod \mathfrak{q}} L_K(1, \chi)^u\overline{L_K(1, \chi)}^v
+        &= \sum_{\mathfrak{d} \mid \mathfrak{q}}\mu_K(\mathfrak{q}/\mathfrak{d})\sum_{\substack{\psi \in \widehat{\mathrm{Cl}_{\mathfrak{d}}} \\ \psi \neq \chi_{0,\mathfrak{d}}}}L_K(1, \psi\chi_0)^u\overline{L_K(1, \psi\chi_0)}^v\\
+        &= \sum_{\mathfrak{d} \mid \mathfrak{q}}\mu_K(\mathfrak{q}/\mathfrak{d})h_\mathfrak{d}D_{u,v,K}(\mathfrak{q})\\
+        &\quad + O_{K,m,\varepsilon}\left(\sum_{\mathfrak{d} \mid \mathfrak{q}}|\mu_K(\mathfrak{q}/\mathfrak{d})|\exp\left((2\log m + \varepsilon/2)\frac{\log Q}{\log\log Q}\right)\right),
+    \end{align*}
+    而由引理~\ref{lem:divisor} 知
+    \[
+        \sum_{\mathfrak{d} \mid \mathfrak{q}}|\mu_K(\mathfrak{q}/\mathfrak{d})| \le \sum_{\mathfrak{d} \mid \mathfrak{q}}1 = d_{2,K}(\mathfrak{q}) \ll_\varepsilon \exp\left((\log 2 + \varepsilon/2)\frac{\log Q}{\log\log Q}\right),
+    \]
+    故
+    \[
+        \sideset{}{^{\ast}}\sum_{\chi \bmod \mathfrak{q}} L_K(1, \chi)^u\overline{L_K(1, \chi)}^v
+        = J_K(\mathfrak{q})D_{u,v,K}(\mathfrak{q}) + O_{K,m,\varepsilon}\left(\exp\left((2\log m + \log 2 + \varepsilon)\frac{\log Q}{\log\log Q}\right)\right).
+    \]
+    在上式中取 $u = v = k$ 即得第三式, 取 $u = k$, $v = 0$ 即得第四式.
+\end{proof}
+
+\begin{corollary}
+    对 $Q\ge3$ 和任意正实数 $\varepsilon > 0$, 有
+    \[
+        \sum_{\chi \neq \chi_0} |L_K(1,\chi)|^4
+        = h_{\mathfrak{q}} \frac{\zeta_K(2)^4}{\zeta_K(4)}
+        \prod_{\mathfrak{p} \mid \mathfrak{q}} \frac{(1 - (N\mathfrak{p})^{-2})^3}{1 + (N\mathfrak{p})^{-2}}
+        + O_{K,\varepsilon}\left(\exp\left((2\log 2 + \varepsilon)\frac{\log Q}{\log\log Q}\right)\right).
+    \]
+\end{corollary}
+\begin{proof}
+    当 $k = 2$ 时, 注意到 $d_{2,K}(\mathfrak{p}^j) = j + 1$ 及恒等式
+    \[
+        \sum_{j=0}^\infty (j + 1)^2 x^j = \frac{1 + x}{(1 - x)^3} = \frac{1 - x^2}{(1 - x)^4},\qquad |x| < 1,
+    \]
+    由 $D_{2,K}(\mathfrak{q})$ 的 Euler 乘积表示得
+    \[
+        D_{2,K}(\mathfrak{q})
+        = \prod_{\mathfrak{p} \nmid \mathfrak{q}} \sum_{j=0}^\infty \frac{(j + 1)^2}{(N\mathfrak{p})^{2j}}
+        = \prod_{\mathfrak{p} \nmid \mathfrak{q}} \frac{1 - (N\mathfrak{p})^{-4}}{(1 - (N\mathfrak{p})^{-2})^4} = \frac{\zeta_K(2)^4}{\zeta_K(4)}
+        \prod_{\mathfrak{p} \mid \mathfrak{q}} \frac{(1 - (N\mathfrak{p})^{-2})^3}{1 + (N\mathfrak{p})^{-2}},
+    \]
+    在推论~\ref{cor:special-cases} 第一式中取 $k = 2$ 并代入上式即得
+    \[
+        \sum_{\chi \neq \chi_0} |L_K(1,\chi)|^4
+        = h_{\mathfrak{q}} \frac{\zeta_K(2)^4}{\zeta_K(4)}
+        \prod_{\mathfrak{p} \mid \mathfrak{q}} \frac{(1 - (N\mathfrak{p})^{-2})^3}{1 + (N\mathfrak{p})^{-2}}
+        + O_{K,\varepsilon}\left(\exp\left((2\log 2 + \varepsilon)\frac{\log Q}{\log\log Q}\right)\right),
+    \]
+    推论得证.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{定理 \texorpdfstring{\ref{thm:real}}{1.3} 的证明}
+
+\begin{proof}
+    固定实数 $\alpha > 0$, 任取 $\varepsilon > 0$, 对实数 $\sigma \in (1,2]$, 由三角不等式得
+    \begin{align*}
+        \left|\frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(1, \chi)|^\alpha-D_{\alpha/2,K}(\mathfrak{q})\right|
+        &\le \frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}\left||L_K(1, \chi)|^\alpha-|L_K(\sigma, \chi)|^\alpha\right|\\
+        &\quad+\left|\sum_{(\mathfrak{a}, \mathfrak{q}) = 1}\frac{d_{\alpha/2,K}(\mathfrak{a})^2}{(N\mathfrak{a})^{2\sigma}}-D_{\alpha/2,K}(\mathfrak{q})\right|\\
+        &\quad+\left|\frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(\sigma, \chi)|^\alpha-\sum_{(\mathfrak{a}, \mathfrak{q}) = 1}\frac{d_{\alpha/2,K}(\mathfrak{a})^2}{(N\mathfrak{a})^{2\sigma}}\right|\\
+        &= I_1 + I_2 + I_3.
+    \end{align*}
+    设 $X_{\mathfrak{q}} = Q/(8B_K)$.
+
+    首先估计 $I_1$. 对于任意正整数 $k$, 设 $T = X_{\mathfrak{q}}^{1/k}$, 利用特征正交性, 引理~\ref{lem:ray-uniqueness} 和引理~\ref{lem:divisor} 得
+    \[
+        \sum_{\chi \neq \chi_0}|P_{\chi,\mathfrak{q}}(\sigma, T)|^{2k} \le h_{\mathfrak{q}}\sum_{(\mathfrak{a}, \mathfrak{q}) = 1}\frac{d_{k,K}(\mathfrak{a})^2}{(N\mathfrak{a})^{2\sigma}} \le h_{\mathfrak{q}}D_{k,K}(\mathcal{O}_K)\ll_{K, k} h_{\mathfrak{q}},
+    \]
+    由引理~\ref{lem:tail} 和引理~\ref{lem:1} 知
+    \[
+        \frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|R_{\chi,\mathfrak{q}}(\sigma, T)|^{2k} \le \max_{\chi \neq \chi_0}|R_{\chi,\mathfrak{q}}(\sigma, T)|^{2k-2}\frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|R_{\chi,\mathfrak{q}}(\sigma, T)|^2 \ll_{K, k}(\log Q)^{2k-2}(T^{-1} + h_{\mathfrak{q}}^{-1}) \ll_{K, k} 1,
+    \]
+    故对 $\sigma\in[1,2]$ 一致地有
+    \begin{equation}\label{eq:uniform-high-mean}
+        \frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(\sigma, \chi)|^{2k}
+        \le \frac{2^{2k-1}}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}\left(\left|P_{\chi,\mathfrak{q}}(\sigma, T)\right|^{2k}+\left|R_{\chi,\mathfrak{q}}(\sigma, T)\right|^{2k}\right)\ll_{K, k} 1.
+    \end{equation}
+
+    当 $0 < \alpha \le 1$ 时, 由 Hölder 不等式得
+    \[
+        I_1 \le \frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(1, \chi) - L_K(\sigma, \chi)|^\alpha
+        \le \left(\frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(1, \chi) - L_K(\sigma, \chi)|^2\right)^{\alpha/2},
+    \]
+    当 $\alpha > 1$ 时, 取正整数 $k \ge \alpha-1$, 由式~\eqref{eq:uniform-high-mean} 知, 对 $\sigma\in [1,2]$ 一致地有
+    \[
+        \frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(\sigma, \chi)|^{2\alpha - 2} \le 1 + \frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(\sigma, \chi)|^{2k} \ll_{K, k} 1,
+    \]
+    该式结合 Cauchy--Schwarz 不等式得
+    \begin{align*}
+        I_1 &\le \frac{\alpha}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(1, \chi) - L_K(\sigma, \chi)|\left(|L_K(1, \chi)| + |L_K(\sigma, \chi)|\right)^{\alpha - 1}\\
+        &\ll_{K, \alpha}\left(\frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(1, \chi) - L_K(\sigma, \chi)|^2\right)^{1/2}.
+    \end{align*}
+    因此存在仅依赖于 $K$ 和 $\alpha$ 的常数 $C_{K,\alpha} > 0$, 使得
+    \[
+        I_1 \le C_{K,\alpha}\left(\frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(1, \chi) - L_K(\sigma, \chi)|^2\right)^{\min\{\alpha,1\}/2}.
+    \]
+    取 $\eta > 0$ 足够小, 满足 $C_{K,\alpha}\eta^{\min\{\alpha,1\}/2} < \varepsilon/3$.
+
+    设实数 $T' \ge 1$, 当 $Q$ 足够大时 $T' \le X_{\mathfrak{q}}$. 由
+    \[
+        L_K(1, \chi)-L_K(\sigma, \chi) = R_{\chi,\mathfrak{q}}(T')-R_{\chi,\mathfrak{q}}(\sigma, T') + \sum_{N\mathfrak{a} \le T'}\chi(\mathfrak{a})\left((N\mathfrak{a})^{-1}-(N\mathfrak{a})^{-\sigma}\right)
+    \]
+    和引理~\ref{lem:tail} 知, 对 $\sigma\in[1,2]$ 一致地有
+    \begin{align*}
+        &\quad\frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(1, \chi)-L_K(\sigma, \chi)|^2\\
+        &\ll_K \frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}\left(|R_{\chi,\mathfrak{q}}(T')|^2+|R_{\chi,\mathfrak{q}}(\sigma, T')|^2\right)+\left(\sum_{N\mathfrak{a} \le T'}\left((N\mathfrak{a})^{-1}-(N\mathfrak{a})^{-\sigma}\right)\right)^2\\
+        &\ll_K T'^{-1} + h_{\mathfrak{q}}^{-1} + \left(\sum_{N\mathfrak{a} \le T'}\left((N\mathfrak{a})^{-1}-(N\mathfrak{a})^{-\sigma}\right)\right)^2.
+    \end{align*}
+    对固定的 $T'$, 上式第三项在 $\sigma \to 1^{+}$ 时趋于零. 因此先取 $T'$ 足够大, 再取 $\delta_1 \in (0,1]$ 足够小, 则存在 $Q_1 > 0$, 使得当 $1 < \sigma \le 1+\delta_1$ 且 $Q \ge Q_1$ 时, 有
+    \[
+        \frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(1, \chi)-L_K(\sigma, \chi)|^2 < \eta,
+    \]
+    从而
+    \begin{equation}\label{eq:real-I1}
+        I_1 \le C_{K,\alpha}\left(\frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(1, \chi)-L_K(\sigma, \chi)|^2\right)^{\min\{\alpha,1\}/2} < C_{K,\alpha}\eta^{\min\{\alpha,1\}/2} < \frac{\varepsilon}{3}.
+    \end{equation}
+
+    再来估计 $I_2$. 由于
+    \[
+        I_2 = D_{\alpha/2,K}(\mathfrak{q}) - \sum_{(\mathfrak{a},\mathfrak{q})=1}\frac{d_{\alpha/2,K}(\mathfrak{a})^2}{(N\mathfrak{a})^{2\sigma}} \le \sum_{\substack{\mathfrak{a}\subseteq \mathcal{O}_K\\ \mathfrak{a} \neq 0}}\frac{d_{\alpha/2,K}(\mathfrak{a})^2}{(N\mathfrak{a})^2}\left(1 - (N\mathfrak{a})^{-2(\sigma-1)}\right),
+    \]
+    而
+    \[
+        \sum_{\substack{\mathfrak{a}\subseteq \mathcal{O}_K\\ \mathfrak{a} \neq 0}}\frac{d_{\alpha/2,K}(\mathfrak{a})^2}{(N\mathfrak{a})^2} = D_{\alpha/2,K}(\mathcal{O}_K) < \infty,
+    \]
+    由控制收敛定理知
+    \[
+        \sum_{\substack{\mathfrak{a}\subseteq \mathcal{O}_K\\ \mathfrak{a} \neq 0}}\frac{d_{\alpha/2,K}(\mathfrak{a})^2}{(N\mathfrak{a})^2}\left(1 - (N\mathfrak{a})^{-2(\sigma-1)}\right) \to 0, \qquad \sigma \to 1^{+}.
+    \]
+    因此存在 $\delta_2 \in (0,1]$, 使得当 $1 < \sigma \le 1+\delta_2$ 时, 对任意 $\mathfrak{q}$ 均有
+    \begin{equation}\label{eq:real-I2}
+        I_2 = \left|\sum_{(\mathfrak{a}, \mathfrak{q}) = 1}\frac{d_{\alpha/2,K}(\mathfrak{a})^2}{(N\mathfrak{a})^{2\sigma}}-D_{\alpha/2,K}(\mathfrak{q})\right| < \frac{\varepsilon}{3}.
+    \end{equation}
+
+    最后估计 $I_3$. 由 Euler 乘积和广义二项式定理得
+    \[
+        \sum_{\substack{\mathfrak{a}\subseteq \mathcal{O}_K\\ \mathfrak{a} \neq 0}}\frac{d_{\alpha/2,K}(\mathfrak{a})\chi(\mathfrak{a})}{(N\mathfrak{a})^\sigma} = \prod_{\mathfrak{p} \nmid \mathfrak{q}}\left(1-\frac{\chi(\mathfrak{p})}{(N\mathfrak{p})^\sigma}\right)^{-\alpha/2}, \qquad \sum_{\substack{\mathfrak{a}\subseteq \mathcal{O}_K\\ \mathfrak{a} \neq 0}}\frac{d_{\alpha/2,K}(\mathfrak{a})}{(N\mathfrak{a})^\sigma} = \zeta_K(\sigma)^{\alpha/2},
+    \]
+    这两个级数均绝对收敛, 对第一式取模平方得
+    \[
+        |L_K(\sigma, \chi)|^\alpha = \left|\sum_{\substack{\mathfrak{a}\subseteq \mathcal{O}_K\\ \mathfrak{a} \neq 0}}\frac{d_{\alpha/2,K}(\mathfrak{a})\chi(\mathfrak{a})}{(N\mathfrak{a})^\sigma}\right|^2 \le \zeta_K(\sigma)^\alpha.
+    \]
+    由特征正交性和引理~\ref{lem:ray-uniqueness} 得
+    \begin{align*}
+        \frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}\left|\sum_{N\mathfrak{a} \le X_{\mathfrak{q}}}\frac{d_{\alpha/2,K}(\mathfrak{a})\chi(\mathfrak{a})}{(N\mathfrak{a})^\sigma}\right|^2
+        &= \sum_{\substack{N\mathfrak{a} \le X_{\mathfrak{q}} \\ (\mathfrak{a}, \mathfrak{q}) = 1}}\frac{d_{\alpha/2,K}(\mathfrak{a})^2}{(N\mathfrak{a})^{2\sigma}}-\frac{1}{h_{\mathfrak{q}}}\left(\sum_{\substack{N\mathfrak{a} \le X_{\mathfrak{q}} \\ (\mathfrak{a}, \mathfrak{q}) = 1}}\frac{d_{\alpha/2,K}(\mathfrak{a})}{(N\mathfrak{a})^\sigma}\right)^2.
+    \end{align*}
+    因此
+    \begin{align*}
+        I_3 &\le \frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}\left||L_K(\sigma, \chi)|^\alpha-\left|\sum_{\substack{N\mathfrak{a} \le X_{\mathfrak{q}} \\ (\mathfrak{a}, \mathfrak{q}) = 1}}\frac{d_{\alpha/2,K}(\mathfrak{a})\chi(\mathfrak{a})}{(N\mathfrak{a})^\sigma}\right|^2\right| + \sum_{N\mathfrak{a}>X_{\mathfrak{q}}}\frac{d_{\alpha/2,K}(\mathfrak{a})^2}{(N\mathfrak{a})^{2\sigma}}+\frac{1}{h_{\mathfrak{q}}}\left(\sum_{\substack{N\mathfrak{a} \le X_{\mathfrak{q}} \\ (\mathfrak{a}, \mathfrak{q}) = 1}}\frac{d_{\alpha/2,K}(\mathfrak{a})}{(N\mathfrak{a})^\sigma}\right)^2\\
+        &\le \frac{2\zeta_K(\sigma)^{\alpha/2}}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}\left|\sum_{N\mathfrak{a}>X_{\mathfrak{q}}}\frac{d_{\alpha/2,K}(\mathfrak{a})\chi(\mathfrak{a})}{(N\mathfrak{a})^\sigma}\right|
+        + \left(\sum_{N\mathfrak{a}>X_{\mathfrak{q}}}\frac{d_{\alpha/2,K}(\mathfrak{a})}{(N\mathfrak{a})^\sigma}\right)^2
+        + \frac{\zeta_K(\sigma)^{\alpha}}{h_{\mathfrak{q}}}\\
+        &\le 2\zeta_K(\sigma)^{\alpha/2}\sum_{N\mathfrak{a}>X_{\mathfrak{q}}}\frac{d_{\alpha/2,K}(\mathfrak{a})}{(N\mathfrak{a})^\sigma}
+        + \left(\sum_{N\mathfrak{a}>X_{\mathfrak{q}}}\frac{d_{\alpha/2,K}(\mathfrak{a})}{(N\mathfrak{a})^\sigma}\right)^2
+        +\frac{\zeta_K(\sigma)^{\alpha}}{h_{\mathfrak{q}}}.
+    \end{align*}
+    固定 $\sigma = 1 + \min\{\delta_1,\delta_2\}$, 上式右侧每一项均随 $Q \to \infty$ 趋于零. 因此存在 $Q_2 > 0$, 使得当 $Q \ge Q_2$ 时, 有
+    \begin{equation}\label{eq:real-sigma}
+        I_3 = \left|\frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(\sigma, \chi)|^\alpha-\sum_{(\mathfrak{a}, \mathfrak{q}) = 1}\frac{d_{\alpha/2,K}(\mathfrak{a})^2}{(N\mathfrak{a})^{2\sigma}}\right| < \frac{\varepsilon}{3}.
+    \end{equation}
+
+    综上, 当 $\sigma = 1+\min\{\delta_1,\delta_2\}$, $Q \ge \max\{Q_1,Q_2\}$ 时, 由式~\eqref{eq:real-I1}, 式~\eqref{eq:real-I2} 和式~\eqref{eq:real-sigma} 得
+    \[
+        \left|\frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(1, \chi)|^\alpha-D_{\alpha/2,K}(\mathfrak{q})\right| \le I_1 + I_2 + I_3 < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon,
+    \]
+    即
+    \[
+        \frac{1}{h_{\mathfrak{q}}}\sum_{\chi \neq \chi_0}|L_K(1, \chi)|^\alpha = D_{\alpha/2,K}(\mathfrak{q}) + o(1), \qquad Q \to \infty.
+    \]
+    定理得证.
+\end{proof}
+
+
+
+\textbf{AI 声明}
+
+本文主要思路来源于人类, 论文文本完全由人类写作, AI 仅辅助审查, 本文已通过 Lean 形式化, Lean 代码完全由模型 Deepseek V4.1 flash 和 ChatGPT 6.3 生成, 见 [github待写].
+
+
+
+
+
+
+
+
+
+\begin{thebibliography}{99}
+
+%========================================================
+% I. Classical predecessors
+%========================================================
+
+\bibitem{Selberg1946}
+A.~Selberg,
+Contributions to the theory of Dirichlet's $L$-functions,
+Skrifter Norske Videnskaps-Akademi i Oslo,
+I. Matematisk-Naturvitenskapelig Klasse,
+1946, No.~3, 1--62.
+\url{https://scholar.google.com/scholar?q=Selberg+Contributions+to+the+theory+of+Dirichlet%27s+L-functions+1946}.
+
+\bibitem{AnkenyChowla1949}
+N.~C. Ankeny and S.~Chowla,
+The class number of the cyclotomic field,
+Proc. Natl. Acad. Sci. U.S.A. \textbf{35} (1949), no.~9, 529--532.
+\url{https://doi.org/10.1073/pnas.35.9.529}.
+
+\bibitem{AnkenyChowla1951}
+N.~C. Ankeny and S.~Chowla,
+The class number of the cyclotomic field,
+Canad. J. Math. \textbf{3} (1951), 486--494.
+\url{https://doi.org/10.4153/CJM-1951-049-7}.
+
+\bibitem{Atkinson1949}
+F.~V. Atkinson,
+The mean-value of the Riemann zeta function,
+Acta Math. \textbf{81} (1949), 353--376.
+\url{https://doi.org/10.1007/BF02395027}.
+
+\bibitem{Balasubramanian1980}
+R.~Balasubramanian,
+A note on Dirichlet's $L$-functions,
+Acta Arith. \textbf{38} (1980), no.~3, 273--283.
+\url{https://doi.org/10.4064/aa-38-3-273-283}.
+
+\bibitem{Walum1982}
+H.~Walum,
+An exact formula for an average of $L$-series,
+Illinois J. Math. \textbf{26} (1982), no.~1, 1--3.
+\url{https://doi.org/10.1215/IJM/1256046895}.
+
+\bibitem{Slavutskii1985}
+I.~Sh. Slavutskii,
+Mean value of $L$-functions and the ideal class number of a cyclotomic field,
+in: Algebraic Systems with One Action and Relation,
+Leningrad, 1985, pp.~122--129 (in Russian).
+\url{https://scholar.google.com/scholar?q=Slavutskii+Mean+value+of+L-functions+ideal+class+number+cyclotomic+1985}.
+
+\bibitem{Slavutskii1986}
+I.~Sh. Slavutskii,
+Mean value of $L$-functions and the class number of a cyclotomic field,
+Zap. Nauchn. Sem. LOMI \textbf{154} (1986), 136--143 (in Russian);
+English translation in J. Soviet Math. \textbf{43} (1988), 2596--2601.
+\url{https://scholar.google.com/scholar?q=Slavutskii+Mean+value+of+L-functions+class+number+cyclotomic+1986}.
+
+%========================================================
+% II. Wenpeng Zhang's works
+%========================================================
+
+\bibitem{Zhang1989Quartic}
+W.~P. Zhang,
+关于$L$-函数的四次均值公式,
+Chinese Sci. Bull. \textbf{34} (1989), no.~9, 647--650.
+\url{https://doi.org/10.1360/csb1989-34-9-647}.
+
+\bibitem{Zhang1989Dirichlet}
+W.~P. Zhang,
+关于Dirichlet $L$-函数的均值公式,
+Chinese Sci. Bull. \textbf{34} (1989), no.~19, 1444--1447.
+\url{https://doi.org/10.1360/csb1989-34-19-1444}.
+
+\bibitem{Zhang1990Special}
+张文鹏,
+关于Dirichlet $L$-函数的二次均值,
+数学进展 \textbf{19} (1990), no.~3, 67--79.
+\url{https://ccj.pku.edu.cn/article/info?id=278173694}.
+
+\bibitem{Zhang1990MeanSquare}
+W.~P. Zhang,
+On the mean square value of Dirichlet $L$-functions,
+Adv. in Math. (China) \textbf{19} (1990), 321--333
+(in Chinese, with English summary).
+\url{https://scholar.google.com/scholar?q=Wenpeng+Zhang+On+the+mean+square+value+of+Dirichlet+L-functions+1990}.
+
+\bibitem{Zhang1990Formulas}
+W.~P. Zhang,
+On the mean square value formulas of $L$-functions,
+Chinese Ann. Math. Ser. A \textbf{11} (1990), 121--127
+(in Chinese).
+\url{https://scholar.google.com/scholar?q=Wenpeng+Zhang+On+the+mean+square+value+formulas+of+L-functions+1990}.
+
+\bibitem{Zhang1990MeanValue}
+W.~P. Zhang,
+On the mean value of $L$-functions,
+J. Math. Res. Exposition \textbf{10} (1990), 355--360
+(in Chinese, with English summary).
+\url{https://scholar.google.com/scholar?q=Wenpeng+Zhang+On+the+mean+value+of+L-functions+1990+355}.
+
+\bibitem{Zhang1990Elementary}
+W.~P. Zhang,
+On an elementary result of $L$-functions,
+Adv. in Math. (China) \textbf{19} (1990), 478--487
+(in Chinese, with English summary).
+\url{https://scholar.google.com/scholar?q=Wenpeng+Zhang+On+an+elementary+result+of+L-functions+1990}.
+
+\bibitem{Zhang1990Kth}
+W.~P. Zhang,
+关于$L$-函数的$k$次均值,
+Chinese Sci. Bull. \textbf{35} (1990), no.~6, 476.
+\url{https://doi.org/10.1360/csb1990-35-6-476}.
+
+\bibitem{Zhang1991}
+W.~P. Zhang,
+On the Dirichlet $L$-functions,
+Acta Math. Sinica, New Series \textbf{7} (1991), no.~2, 103--118.
+\url{https://doi.org/10.1007/BF02633942}.
+
+\bibitem{Zhang1992}
+W.~P. Zhang,
+On the mean square value of Dirichlet's $L$-functions,
+Compositio Math. \textbf{84} (1992), no.~1, 59--69.
+\url{https://www.numdam.org/item/CM_1992__84_1_59_0/}.
+
+%========================================================
+% III. Asymptotic expansions and exact mean-value formulas
+%========================================================
+
+\bibitem{KatsuradaMatsumoto1991}
+M.~Katsurada and K.~Matsumoto,
+Asymptotic expansions of the mean values of Dirichlet $L$-functions,
+Math. Z. \textbf{208} (1991), no.~1, 23--39.
+\url{https://doi.org/10.1007/BF02571507}.
+
+\bibitem{Zhan1992}
+T.~Zhan,
+On the mean square of Dirichlet $L$-functions,
+Acta Math. Sinica, New Series \textbf{8} (1992), no.~2, 204--224.
+\url{https://doi.org/10.1007/BF02629940}.
+
+\bibitem{KatsuradaMatsumoto1994}
+M.~Katsurada and K.~Matsumoto,
+The mean values of Dirichlet $L$-functions at integer points and class numbers of cyclotomic fields,
+Nagoya Math. J. \textbf{134} (1994), 151--172.
+\url{https://doi.org/10.1017/S0027763000004906}.
+
+\bibitem{Louboutin1993}
+S.~Louboutin,
+Quelques formules exactes pour des moyennes de fonctions $L$ de Dirichlet,
+Canad. Math. Bull. \textbf{36} (1993), no.~2, 190--196.
+\url{https://doi.org/10.4153/CMB-1993-028-8}.
+
+\bibitem{Louboutin1994}
+S.~Louboutin,
+Corrections \`a: Quelques formules exactes pour des moyennes de fonctions $L$ de Dirichlet,
+Canad. Math. Bull. \textbf{37} (1994), no.~1, 89.
+\url{https://doi.org/10.4153/CMB-1994-013-0}.
+
+\bibitem{Louboutin2001}
+S.~Louboutin,
+The mean value of $|L(k,\chi)|^2$ at positive rational integers $k\ge 1$,
+Colloq. Math. \textbf{90} (2001), no.~1, 69--76.
+\url{https://doi.org/10.4064/cm90-1-6}.
+
+\bibitem{ZhangWang2002}
+W.~P. Zhang and W.~Q. Wang,
+An exact calculating formula for the $2k$-th power mean of $L$-functions,
+JP J. Algebra Number Theory Appl. \textbf{2} (2002), no.~2, 195--203.
+\url{https://www.pphmj.com/abstract/1788.htm}.
+
+\bibitem{LiuZhang2006}
+H.~Liu and W.~P. Zhang,
+On the mean value of $L(m,\chi)L(n,\overline{\chi})$
+at positive integers $m,n\ge 1$,
+Acta Arith. \textbf{122} (2006), no.~1, 51--56.
+\url{https://doi.org/10.4064/aa122-1-5}.
+
+\bibitem{Alkan2013}
+E.~Alkan,
+Averages of values of $L$-series,
+Proc. Amer. Math. Soc. \textbf{141} (2013), no.~4, 1161--1175.
+\url{https://doi.org/10.1090/S0002-9939-2012-11506-0}.
+
+\bibitem{OkamotoOnozuka2015}
+T.~Okamoto and T.~Onozuka,
+On various mean values of Dirichlet $L$-functions,
+Acta Arith. \textbf{167} (2015), no.~2, 101--115.
+\url{https://doi.org/10.4064/aa167-2-1}.
+
+\bibitem{ZhangHan2020}
+W.~P. Zhang and D.~Han,
+A certain mean square value involving Dirichlet $L$-functions,
+Mathematics \textbf{8} (2020), no.~6, Article 948.
+\url{https://doi.org/10.3390/math8060948}.
+
+\bibitem{LouboutinMunsch2021}
+S.~R. Louboutin and M.~Munsch,
+Second moment of Dirichlet $L$-functions, character sums over subgroups and upper bounds on relative class numbers,
+Q. J. Math. \textbf{72} (2021), no.~4, 1379--1399.
+\url{https://doi.org/10.1093/qmath/haab010}.
+
+\bibitem{LouboutinMunsch2023}
+S.~R. Louboutin and M.~Munsch,
+Mean square values of $L$-functions over subgroups for nonprimitive characters,
+Dedekind sums and bounds on relative class numbers,
+Canad. J. Math. \textbf{75} (2023), no.~5, 1711--1743.
+\url{https://doi.org/10.4153/S0008414X2300010X}.
+
+\bibitem{Louboutin2024}
+S.~R. Louboutin,
+Explicit formulae for the mean value of products of values of Dirichlet $L$-functions at positive integers,
+Proc. Amer. Math. Soc. \textbf{152} (2024), 4623--4631.
+\url{https://doi.org/10.1090/proc/16960}.
+
+\bibitem{ZhangHu2025}
+M.~Zhang and J.~Hu,
+Several mean value formulae of Dirichlet $L$-functions,
+J. Shaanxi Normal Univ. (Nat. Sci. Ed.) \textbf{53} (2025), no.~6, 135--139.
+\url{https://doi.org/10.15983/j.cnki.jsnu.2025013}.
+
+%========================================================
+% IV. Hecke L-functions, class group L-functions and ray class characters
+%========================================================
+
+\bibitem{Johnson1979}
+D.~Johnson,
+Mean values of Hecke $L$-functions,
+J. Reine Angew. Math. \textbf{305} (1979), 195--205.
+\url{https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0305/PPN243919689_0305.pdf}.
+
+\bibitem{DukeFriedlanderIwaniec1995}
+W.~Duke, J.~Friedlander and H.~Iwaniec,
+Class group $L$-functions,
+Duke Math. J. \textbf{79} (1995), no.~1, 1--56.
+\url{https://doi.org/10.1215/S0012-7094-95-07901-0}.
+
+\bibitem{MurtyMurty2011}
+M.~R. Murty and V.~K. Murty,
+Transcendental values of class group $L$-functions,
+Math. Ann. \textbf{351} (2011), 835--855.
+\url{https://doi.org/10.1007/s00208-010-0619-y}.
+
+\bibitem{MurtyMurty2012}
+M.~R. Murty and V.~K. Murty,
+Transcendental values of class group $L$-functions, II,
+Proc. Amer. Math. Soc. \textbf{140} (2012), no.~9, 3041--3047.
+\url{https://doi.org/10.1090/S0002-9939-2012-11201-8}.
+
+\bibitem{Louboutin2017}
+S.~R. Louboutin,
+Upper bounds on $L(1,\chi)$ taking into account ramified prime ideals,
+J. Number Theory \textbf{177} (2017), 60--72.
+\url{https://doi.org/10.1016/j.jnt.2017.01.010}.
+
+\bibitem{Louboutin2018}
+S.~R. Louboutin,
+Upper bounds on $L(1,\chi)$ taking into account a finite set of prime ideals,
+Acta Arith. \textbf{182} (2018), no.~3, 249--269.
+\url{https://doi.org/10.4064/aa170426-23-10}.
+
+%========================================================
+% V. Algebraic number theory and class field theory
+%========================================================
+
+\bibitem{MilneANT}
+J.~S. Milne,
+Algebraic Number Theory,
+v3.08, 166 pp., July 2020.
+\url{https://www.jmilne.org/math/CourseNotes/ANT.pdf}.
+
+\bibitem{MilneCFT}
+J.~S. Milne,
+Class Field Theory,
+v4.03, 296 pp., August 2020.
+\url{https://www.jmilne.org/math/CourseNotes/CFT.pdf}.
+
+\bibitem{LangANT}
+S.~Lang,
+Algebraic Number Theory,
+2nd ed., Graduate Texts in Mathematics, Vol.~110,
+Springer-Verlag, New York, 1986;
+Springer electronic edition, 1994.
+\url{https://doi.org/10.1007/978-1-4612-0853-2}.
+
+\bibitem{KnopfmacherBook}
+J.~Knopfmacher,
+\emph{Abstract Analytic Number Theory},
+North-Holland Mathematical Library, Vol.~12, North-Holland, Amsterdam, 1975;
+reprinted by Dover, New York, 1990.
+
+\bibitem{Knopfmacher1975}
+J.~Knopfmacher,
+Arithmetical properties of finite rings and algebras, and analytic number theory. VI. Maximum orders of magnitude,
+J. Reine Angew. Math. \textbf{277} (1975), 45--62.
+\url{https://doi.org/10.1515/crll.1975.277.45}.
+
+\bibitem{IK}
+H.~Iwaniec and E.~Kowalski, 
+\textit{Analytic Number Theory},
+American Mathematical Society Colloquium Publications, Vol.~53, 
+American Mathematical Society, 
+Providence, RI, 2004.
+
+\end{thebibliography}
+
+\end{document}
